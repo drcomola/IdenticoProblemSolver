@@ -13,7 +13,7 @@ import type { DigitalSmileUi } from "@/content/digitalSmileNavigation";
 import { SectionBrandIcon } from "@/components/icons/SectionBrandIcon";
 import { SpeakerIcon } from "@/components/icons/BrandIcons";
 import { Button } from "@/components/ui/Button";
-import { AlignerSequence } from "./AlignerSequence";
+import { HeroScenes, type ShowcaseItem } from "./CaseShowcase";
 
 export type SmileJourneyItem = {
   id: string;
@@ -35,6 +35,8 @@ type Props = {
   ui: DigitalSmileUi;
   primaryCta: { label: string; href: string };
   secondaryCta: { label: string; href: string };
+  /** Real before/after cases mixed into the hero animation (max 3). */
+  showcase: ShowcaseItem[];
 };
 
 // ─── Journey icon helper ─────────────────────────────────────────────────────
@@ -74,7 +76,7 @@ function Marker({ item, index, active, reducedMotion, onActivate }: {
 
   return (
     <motion.div
-      className="absolute z-20"
+      className="pointer-events-auto absolute z-20"
       style={{
         left: `${item.markerPosition.x}%`,
         top:  `${item.markerPosition.y}%`,
@@ -199,14 +201,15 @@ function SectionStrip({ items, activeId, ui, onActivate }: {
 }
 
 // ─── Mobile fallback ──────────────────────────────────────────────────────────
-function MobileFallback({ items, ui, reducedMotion }: {
-  items: SmileJourneyItem[]; ui: DigitalSmileUi; reducedMotion: boolean;
+function MobileFallback({ items, ui, showcase, reducedMotion }: {
+  items: SmileJourneyItem[]; ui: DigitalSmileUi; showcase: ShowcaseItem[];
+  reducedMotion: boolean;
 }) {
   return (
     <div className="lg:hidden">
       <div className="relative mt-4 overflow-hidden rounded-[1.75rem] border border-white/10 bg-[radial-gradient(circle_at_50%_60%,rgba(26,122,140,0.16),transparent_62%)]">
         <div className="bg-technical-grid pointer-events-none absolute inset-0 opacity-40" />
-        <AlignerSequence reducedMotion={reducedMotion} />
+        <HeroScenes items={showcase} labels={ui.showcase} reducedMotion={reducedMotion} />
       </div>
       <h2 className="mt-7 text-2xl font-semibold text-white">{ui.mobileHeading}</h2>
       <p className="mt-2 text-sm leading-7 text-white/58">{ui.mobileIntro}</p>
@@ -232,7 +235,7 @@ function MobileFallback({ items, ui, reducedMotion }: {
 
 // ─── Root component ───────────────────────────────────────────────────────────
 export function DigitalSmileNavigation({
-  locale, audience, title, subtitle, items, ui, primaryCta, secondaryCta,
+  locale, audience, title, subtitle, items, ui, primaryCta, secondaryCta, showcase,
 }: Props) {
   const reducedMotion = useReducedMotion() ?? false;
   const [activeId, setActiveId] = useState(items[0]?.id ?? "");
@@ -266,6 +269,11 @@ export function DigitalSmileNavigation({
               <p className="mt-3 max-w-sm text-sm leading-6 text-white/46">
                 {ui.instruction}
               </p>
+              {/* Proof line — real documented cases, the strongest trust signal. */}
+              <p className="mt-4 inline-flex items-center gap-2 text-[0.8rem] font-semibold text-aqua/90">
+                <span aria-hidden className="h-1.5 w-1.5 animate-pulse rounded-full bg-aqua" />
+                {ui.showcase.proof}
+              </p>
               <div className="mt-7 flex flex-wrap gap-3">
                 <Button href={primaryCta.href} variant="onDark">
                   {primaryCta.label}
@@ -282,8 +290,8 @@ export function DigitalSmileNavigation({
             {/* Right: animated panel + orbiting selection markers + section strip */}
             <div className="hidden min-w-0 flex-col gap-2 lg:flex">
               <div className="relative mx-auto w-full max-w-[790px] 2xl:max-w-[960px]">
-                <AlignerSequence reducedMotion={reducedMotion} />
-                <nav aria-label={ui.sceneLabel} className="absolute inset-0">
+                <HeroScenes items={showcase} labels={ui.showcase} reducedMotion={reducedMotion} />
+                <nav aria-label={ui.sceneLabel} className="pointer-events-none absolute inset-0">
                   {items.map((item, i) => (
                     <Marker
                       key={item.id} item={item} index={i}
@@ -300,7 +308,7 @@ export function DigitalSmileNavigation({
 
           {/* Mobile */}
           <div className="px-6 pb-10 pt-2 lg:hidden">
-            <MobileFallback items={items} ui={ui} reducedMotion={reducedMotion} />
+            <MobileFallback items={items} ui={ui} showcase={showcase} reducedMotion={reducedMotion} />
           </div>
         </div>
       </section>

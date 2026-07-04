@@ -5,7 +5,9 @@ import { getContent } from "@/content";
 import {
   digitalSmileUi,
   getSmileJourneyDefinitions,
+  heroShowcaseCases,
 } from "@/content/digitalSmileNavigation";
+import { cases } from "@/content/cases";
 import { buildPageMetadata } from "@/lib/seo";
 import { resolveCtaHref } from "@/lib/links";
 import {
@@ -66,6 +68,20 @@ export default async function AudienceHomePage({ params }: { params: Params }) {
     }),
   );
 
+  // Real before/after cases for the hero showcase: resolve titles from the
+  // clinical-cases content and link each one to its case page.
+  const casesBase = sectionPath(loc, audience, "clinical-cases");
+  const showcase = heroShowcaseCases.map((def) => {
+    const clinicalCase = cases.find((c) => c.slug === def.slug);
+    return {
+      slug: def.slug,
+      before: def.before,
+      after: def.after,
+      title: clinicalCase?.title[loc] ?? def.slug,
+      href: `${casesBase}/${def.slug}`,
+    };
+  });
+
   return (
     <DigitalSmileNavigation
       locale={loc}
@@ -74,6 +90,7 @@ export default async function AudienceHomePage({ params }: { params: Params }) {
       subtitle={data.subtitle}
       items={items}
       ui={digitalSmileUi[loc]}
+      showcase={showcase}
       primaryCta={{
         label: data.primaryCta.label,
         href: resolveCtaHref(data.primaryCta, loc),

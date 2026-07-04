@@ -25,7 +25,44 @@ export type DigitalSmileUi = {
   mobileHeading: string;
   mobileIntro: string;
   closingEyebrow: string;
+  /** Labels for the real before/after case showcase mixed into the hero. */
+  showcase: {
+    badge: string;
+    before: string;
+    after: string;
+    viewCase: string;
+    proof: string;
+  };
 };
+
+/**
+ * Real before/after cases featured in the hero showcase (max 3) — the most
+ * aesthetically striking severe-crowding transformations. Slugs must exist in
+ * content/cases.ts; images are the frontal intraoral views.
+ */
+export type HeroShowcaseCaseDef = {
+  slug: string;
+  before: string;
+  after: string;
+};
+
+export const heroShowcaseCases: HeroShowcaseCaseDef[] = [
+  {
+    slug: "affollamento-grave-adulto",
+    before: "/images/cases/affollamento/affollamento-grave-adulto/before-front.webp",
+    after: "/images/cases/affollamento/affollamento-grave-adulto/after-front.webp",
+  },
+  {
+    slug: "affollamento-grave-followup",
+    before: "/images/cases/affollamento/affollamento-grave-followup/before-front.webp",
+    after: "/images/cases/affollamento/affollamento-grave-followup/after-front.webp",
+  },
+  {
+    slug: "affollamento-adulto-01",
+    before: "/images/cases/affollamento/affollamento-adulto-01/before-front.JPG",
+    after: "/images/cases/affollamento/affollamento-adulto-01/after-front.JPG",
+  },
+];
 
 // Distribuiti su un "halo aperto in basso" (cx 50, cy 52, rx 41, ry 40): i
 // bottoni riempiono la parte ALTA e i lati del pannello, lasciando il
@@ -135,7 +172,7 @@ export const digitalSmileUi: Record<Locale, DigitalSmileUi> = {
   it: {
     eyebrow: "The Digital Smile Navigation",
     sceneLabel: "Mappa interattiva del percorso",
-    instruction: "Scorri per allineare il sorriso. Esplora ogni punto per aprire una sezione.",
+    instruction: "Esplora i punti luminosi per aprire le sezioni del percorso.",
     progressLabel: "Evoluzione digitale",
     stageLabels: ["Stato iniziale", "Stato intermedio", "Stato finale"],
     previewLabel: "Anteprima percorso",
@@ -143,11 +180,18 @@ export const digitalSmileUi: Record<Locale, DigitalSmileUi> = {
     mobileHeading: "Esplora il percorso",
     mobileIntro: "Tutte le sezioni restano accessibili con un tocco, in un formato più leggero.",
     closingEyebrow: "Il prossimo passo",
+    showcase: {
+      badge: "Caso reale",
+      before: "Prima",
+      after: "Dopo",
+      viewCase: "Guarda il caso",
+      proof: "Risultati reali documentati. Nessuna simulazione.",
+    },
   },
   en: {
     eyebrow: "The Digital Smile Navigation",
     sceneLabel: "Interactive journey map",
-    instruction: "Scroll to align the smile. Explore each point to open a section.",
+    instruction: "Explore the glowing points to open each section of the journey.",
     progressLabel: "Digital evolution",
     stageLabels: ["Initial state", "Intermediate state", "Final state"],
     previewLabel: "Journey preview",
@@ -155,11 +199,18 @@ export const digitalSmileUi: Record<Locale, DigitalSmileUi> = {
     mobileHeading: "Explore the journey",
     mobileIntro: "Every section remains one tap away in a lighter, mobile-first format.",
     closingEyebrow: "The next step",
+    showcase: {
+      badge: "Real case",
+      before: "Before",
+      after: "After",
+      viewCase: "View the case",
+      proof: "Real, documented results. No simulations.",
+    },
   },
   es: {
     eyebrow: "The Digital Smile Navigation",
     sceneLabel: "Mapa interactivo del recorrido",
-    instruction: "Desplázate para alinear la sonrisa. Explora cada punto para abrir una sección.",
+    instruction: "Explora los puntos luminosos para abrir las secciones del recorrido.",
     progressLabel: "Evolución digital",
     stageLabels: ["Estado inicial", "Estado intermedio", "Estado final"],
     previewLabel: "Vista previa",
@@ -167,6 +218,13 @@ export const digitalSmileUi: Record<Locale, DigitalSmileUi> = {
     mobileHeading: "Explora el recorrido",
     mobileIntro: "Todas las secciones siguen accesibles con un toque, en un formato más ligero.",
     closingEyebrow: "El siguiente paso",
+    showcase: {
+      badge: "Caso real",
+      before: "Antes",
+      after: "Después",
+      viewCase: "Ver el caso",
+      proof: "Resultados reales documentados. Sin simulaciones.",
+    },
   },
 };
 
