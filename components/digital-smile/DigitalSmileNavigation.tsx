@@ -14,7 +14,7 @@ import { SectionBrandIcon } from "@/components/icons/SectionBrandIcon";
 import { SpeakerIcon } from "@/components/icons/BrandIcons";
 import { Button } from "@/components/ui/Button";
 import { AlignerSequence } from "./AlignerSequence";
-import { CaseShowcaseBand, type ShowcaseItem } from "./CaseShowcase";
+import { CaseSlideshow, type ShowcaseItem } from "./CaseShowcase";
 
 export type SmileJourneyItem = {
   id: string;
@@ -255,26 +255,25 @@ export function DigitalSmileNavigation({
           {/* Main grid: left text | right scene + strip */}
           <div className="flex flex-1 flex-col gap-0 lg:grid lg:grid-cols-[0.7fr_1.6fr] lg:items-center lg:gap-7 lg:px-8 lg:py-3 xl:px-12">
 
-            {/* Left: title + CTAs */}
+            {/* Left: real before/after slideshow (fills the top-left gap) +
+                title + CTAs — proof and wow effect above the fold on open. */}
             <div className="flex flex-col justify-center px-6 pt-6 lg:px-0 lg:pt-0">
+              <CaseSlideshow
+                items={showcase}
+                labels={ui.showcase}
+                reducedMotion={reducedMotion}
+                className="mb-5 w-full max-w-[420px]"
+              />
               <h1
                 lang={locale}
-                className="text-balance text-4xl font-semibold leading-[1.04] text-white sm:text-5xl lg:text-[2.3rem] xl:text-[2.65rem]"
+                className="text-balance text-3xl font-semibold leading-[1.05] text-white sm:text-4xl lg:text-[1.95rem] xl:text-[2.3rem]"
               >
                 {title}
               </h1>
-              <p className="mt-5 max-w-md text-[0.97rem] leading-8 text-white/72">
+              <p className="mt-3 max-w-md text-[0.92rem] leading-6 text-white/72">
                 {subtitle}
               </p>
-              <p className="mt-3 max-w-sm text-sm leading-6 text-white/46">
-                {ui.instruction}
-              </p>
-              {/* Proof line — real documented cases, the strongest trust signal. */}
-              <p className="mt-4 inline-flex items-center gap-2 text-[0.8rem] font-semibold text-aqua/90">
-                <span aria-hidden className="h-1.5 w-1.5 animate-pulse rounded-full bg-aqua" />
-                {ui.showcase.proof}
-              </p>
-              <div className="mt-7 flex flex-wrap gap-3">
+              <div className="mt-5 flex flex-wrap gap-3">
                 <Button href={primaryCta.href} variant="onDark">
                   {primaryCta.label}
                 </Button>
@@ -312,9 +311,6 @@ export function DigitalSmileNavigation({
           </div>
         </div>
       </section>
-
-      {/* Real before/after transformations — compact cards below the hero */}
-      <CaseShowcaseBand items={showcase} labels={ui.showcase} />
 
       {/* Closing CTA */}
       <section className="relative overflow-hidden bg-[#061016] text-canvas">
