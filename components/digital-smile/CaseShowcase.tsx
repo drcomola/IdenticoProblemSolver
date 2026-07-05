@@ -2,25 +2,20 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useEffect, useState } from "react";
-import { motion } from "framer-motion";
-import { AlignerSequence } from "./AlignerSequence";
 
 /**
- * HeroScenes — the hero visual "mix":
- *   scene 0        → AlignerSequence (digital aligner animation, one cycle)
- *   scenes 1..N    → real before/after case transitions (max 3), where a
- *                    luminous scan line wipes the crooked smile into the
- *                    aligned result (PRIMA → DOPO).
+ * CaseShowcaseBand — "Trasformazioni reali" strip mounted right below the hero.
  *
- * Attention design: real severe-crowding cases are the strongest proof a
- * patient can see. The wipe reuses the site's "scanner" language so the mix
- * feels like one continuous digital interface, not a slideshow.
+ * Three real severe-crowding cases shown as compact cards (smaller photos =
+ * sharper rendering than a full-panel blow-up). Each card loops its own
+ * before→after transition: a luminous scan line wipes the crooked smile into
+ * the aligned result (chip PRIMA → DOPO), holds, then wipes back. Cards start
+ * staggered so the band feels alive without being chaotic.
  *
- * - All scenes stay mounted (crossfade via opacity) so images preload and the
- *   loop never flashes.
- * - Hover pauses the rotation so the case can be read/clicked.
- * - prefers-reduced-motion: no auto-rotation, static aligner scene only.
+ * The whole loop is pure CSS keyframes — zero JS timers, zero state. That makes
+ * it immune to background-tab timer throttling, cheap to run, and SSR-perfect.
+ * prefers-reduced-motion (handled in CSS) freezes every card on the AFTER
+ * photo with the "Dopo" chip.
  */
 
 export type ShowcaseItem = {
@@ -36,222 +31,174 @@ export type ShowcaseLabels = {
   before: string;
   after: string;
   viewCase: string;
+  bandTitle: string;
 };
 
-const ALIGNER_MS = 9600; // one full AlignerSequence cycle + fade
-const CASE_MS = 6400; // per-case scene duration
-const WIPE_START_MS = 1500; // hold on BEFORE first
-const WIPE_MS = 1900; // scan-wipe duration
+// Loop timeline (ms) → converted to keyframe percentages below.
+const HOLD_BEFORE = 1700;
+const WIPE = 1800;
+const HOLD_AFTER = 3600;
+const RESET = 900;
+const CYCLE = HOLD_BEFORE + WIPE + HOLD_AFTER + RESET; // 8000
+const STAGGER = 2700; // delay between cards
 
-export function HeroScenes({
+const pct = (ms: number) => ((ms / CYCLE) * 100).toFixed(2);
+const T1 = pct(HOLD_BEFORE); // wipe starts
+const T2 = pct(HOLD_BEFORE + WIPE); // wipe done → AFTER hold
+const T3 = pct(HOLD_BEFORE + WIPE + HOLD_AFTER); // reverse wipe starts
+const CHIP_ON = pct(HOLD_BEFORE + WIPE * 0.55); // chip flips mid-wipe
+
+const KEYFRAMES = `
+@keyframes alnCaseWipe {
+  0%, ${T1}% { clip-path: inset(0 100% 0 0); }
+  ${T2}%, ${T3}% { clip-path: inset(0 0% 0 0); }
+  100% { clip-path: inset(0 100% 0 0); }
+}
+@keyframes alnCaseScan {
+  0%, ${T1}% { left: 0%; opacity: 0; }
+  ${pct(HOLD_BEFORE + WIPE * 0.12)}% { opacity: 1; }
+  ${pct(HOLD_BEFORE + WIPE * 0.88)}% { opacity: 1; }
+  ${T2}%, 100% { left: 100%; opacity: 0; }
+}
+@keyframes alnChipBefore {
+  0%, ${CHIP_ON}% { opacity: 1; }
+  ${pct(HOLD_BEFORE + WIPE * 0.62)}%, ${T3}% { opacity: 0; }
+  ${pct(HOLD_BEFORE + WIPE + HOLD_AFTER + RESET * 0.5)}%, 100% { opacity: 1; }
+}
+@keyframes alnChipAfter {
+  0%, ${CHIP_ON}% { opacity: 0; }
+  ${pct(HOLD_BEFORE + WIPE * 0.62)}%, ${T3}% { opacity: 1; }
+  ${pct(HOLD_BEFORE + WIPE + HOLD_AFTER + RESET * 0.5)}%, 100% { opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .aln-case-wipe { animation: none !important; clip-path: inset(0 0% 0 0) !important; }
+  .aln-case-scan { animation: none !important; opacity: 0 !important; }
+  .aln-chip-before { animation: none !important; opacity: 0 !important; }
+  .aln-chip-after { animation: none !important; opacity: 1 !important; }
+}
+`;
+
+export function CaseShowcaseBand({
   items,
   labels,
-  reducedMotion,
 }: {
   items: ShowcaseItem[];
   labels: ShowcaseLabels;
-  reducedMotion: boolean;
 }) {
-  const scenes = 1 + items.length;
-  const [phase, setPhase] = useState(0);
-  const [paused, setPaused] = useState(false);
-
-  useEffect(() => {
-    if (reducedMotion || paused || scenes <= 1) return;
-    const t = setTimeout(
-      () => setPhase((p) => (p + 1) % scenes),
-      phase === 0 ? ALIGNER_MS : CASE_MS,
-    );
-    return () => clearTimeout(t);
-  }, [phase, paused, reducedMotion, scenes]);
-
+  if (items.length === 0) return null;
   return (
-    <div
-      className="relative w-full"
-      style={{ aspectRatio: "680 / 460" }}
-      onMouseEnter={() => setPaused(true)}
-      onMouseLeave={() => setPaused(false)}
-    >
-      {/* Scene 0 — aligner animation (always mounted, non-interactive) */}
-      <motion.div
-        className="pointer-events-none absolute inset-0"
-        initial={false}
-        animate={{ opacity: phase === 0 ? 1 : 0 }}
-        transition={{ duration: 0.7, ease: "easeInOut" }}
-      >
-        <AlignerSequence reducedMotion={reducedMotion} />
-      </motion.div>
+    <section className="relative overflow-hidden bg-[#040c11] text-canvas">
+      <style>{KEYFRAMES}</style>
+      <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-aqua/40 to-transparent" />
+      <div className="bg-technical-grid pointer-events-none absolute inset-0 opacity-25" />
 
-      {/* Scenes 1..N — real before/after cases */}
-      {!reducedMotion &&
-        items.map((item, i) => (
-          <CaseScene
-            key={item.slug}
-            item={item}
-            labels={labels}
-            active={phase === i + 1}
-            index={i}
-            total={items.length}
-          />
-        ))}
-    </div>
+      <div className="relative mx-auto w-full max-w-content px-6 py-14 sm:px-8 sm:py-16 lg:px-12">
+        <p className="inline-flex items-center gap-2 text-[0.62rem] font-semibold uppercase tracking-[0.28em] text-aqua">
+          <span aria-hidden className="h-1.5 w-1.5 animate-pulse rounded-full bg-aqua" />
+          {labels.badge}
+        </p>
+        <h2 className="mt-3 text-balance text-2xl font-semibold text-white sm:text-3xl">
+          {labels.bandTitle}
+        </h2>
+
+        <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          {items.map((item, i) => (
+            <CaseTransitionCard
+              key={item.slug}
+              item={item}
+              labels={labels}
+              delayMs={i * STAGGER}
+            />
+          ))}
+        </div>
+      </div>
+    </section>
   );
 }
 
-// ─── Single before→after case scene ───────────────────────────────────────────
-function CaseScene({
+// ─── Single looping before→after card (pure CSS animation) ───────────────────
+function CaseTransitionCard({
   item,
   labels,
-  active,
-  index,
-  total,
+  delayMs,
 }: {
   item: ShowcaseItem;
   labels: ShowcaseLabels;
-  active: boolean;
-  index: number;
-  total: number;
+  delayMs: number;
 }) {
-  // "before" | "after" drives the status chip; flips mid-wipe.
-  const [stage, setStage] = useState<"before" | "after">("before");
-
-  useEffect(() => {
-    if (!active) {
-      setStage("before");
-      return;
-    }
-    const t = setTimeout(() => setStage("after"), WIPE_START_MS + WIPE_MS * 0.55);
-    return () => clearTimeout(t);
-  }, [active]);
-
-  const wipeTransition = {
-    delay: WIPE_START_MS / 1000,
-    duration: WIPE_MS / 1000,
-    ease: [0.65, 0, 0.25, 1] as const,
-  };
+  const anim = (name: string, ease = "cubic-bezier(0.65, 0, 0.25, 1)") =>
+    `${name} ${CYCLE}ms ${ease} ${delayMs}ms infinite`;
+  const chipBase =
+    "absolute left-3 top-3 inline-block rounded-full border px-3 py-1 " +
+    "text-[0.62rem] font-bold uppercase tracking-[0.22em] backdrop-blur-sm";
 
   return (
-    <motion.div
-      className="absolute inset-0"
-      initial={false}
-      animate={{ opacity: active ? 1 : 0 }}
-      transition={{ duration: 0.7, ease: "easeInOut" }}
-      style={{ pointerEvents: active ? "auto" : "none" }}
-      aria-hidden={!active}
-    >
-      {/* Framed like the AlignerSequence panel (same inset + radius) */}
-      <div
-        className="absolute overflow-hidden rounded-[18px] border"
-        style={{
-          inset: "1.6% 1.2%",
-          borderColor: "rgba(79,179,191,0.22)",
-          background: "#081319",
-        }}
-      >
+    <article className="group overflow-hidden rounded-2xl border border-white/12 bg-[#081319] transition-colors hover:border-aqua/45">
+      <div className="relative overflow-hidden" style={{ aspectRatio: "3 / 2" }}>
         {/* BEFORE — base layer */}
         <Image
           src={item.before}
           alt={`${item.title} — ${labels.before}`}
           fill
-          sizes="(min-width: 1024px) 820px, 100vw"
-          className="scale-[1.04] object-cover"
-          loading="eager"
+          sizes="(min-width: 1024px) 30vw, (min-width: 640px) 50vw, 100vw"
+          className="object-cover"
         />
 
-        {/* AFTER — revealed by the scan wipe */}
-        <motion.div
-          className="absolute inset-0"
-          initial={false}
-          animate={
-            active
-              ? { clipPath: ["inset(0 100% 0 0)", "inset(0 0% 0 0)"] }
-              : { clipPath: "inset(0 100% 0 0)" }
-          }
-          transition={active ? wipeTransition : { duration: 0 }}
+        {/* AFTER — wiped in/out by the looping clip-path keyframes */}
+        <div
+          className="aln-case-wipe absolute inset-0"
+          style={{ clipPath: "inset(0 100% 0 0)", animation: anim("alnCaseWipe") }}
         >
           <Image
             src={item.after}
             alt={`${item.title} — ${labels.after}`}
             fill
-            sizes="(min-width: 1024px) 820px, 100vw"
-            className="scale-[1.04] object-cover"
-            loading="eager"
+            sizes="(min-width: 1024px) 30vw, (min-width: 640px) 50vw, 100vw"
+            className="object-cover"
           />
-        </motion.div>
+        </div>
 
-        {/* Scan line sweeping with the wipe edge */}
-        {active && (
-          <motion.div
-            className="absolute inset-y-0 w-[3px]"
-            style={{
-              background:
-                "linear-gradient(180deg, transparent 4%, #9af0f4 30%, #d6fbfe 50%, #9af0f4 70%, transparent 96%)",
-              boxShadow: "0 0 26px 5px rgba(122,231,241,0.55)",
-            }}
-            initial={{ left: "0%", opacity: 0 }}
-            animate={{ left: ["0%", "100%"], opacity: [0, 1, 1, 0] }}
-            transition={wipeTransition}
-          />
-        )}
-
-        {/* Legibility vignette (stronger at bottom for the caption bar) */}
+        {/* Scan line riding the wipe edge (forward pass only) */}
         <div
           aria-hidden
-          className="pointer-events-none absolute inset-0"
+          className="aln-case-scan absolute inset-y-0 w-[2.5px]"
           style={{
+            left: "0%",
+            opacity: 0,
             background:
-              "linear-gradient(180deg, rgba(3,9,13,0.62) 0%, rgba(3,9,13,0.12) 26%, rgba(3,9,13,0.06) 55%, rgba(3,9,13,0.85) 100%)",
+              "linear-gradient(180deg, transparent 4%, #9af0f4 32%, #d6fbfe 50%, #9af0f4 68%, transparent 96%)",
+            boxShadow: "0 0 20px 4px rgba(122,231,241,0.5)",
+            animation: anim("alnCaseScan"),
           }}
         />
 
-        {/* Top-left — "real case" badge */}
-        <div className="absolute left-[3.5%] top-[4%] flex items-center gap-2">
-          <span className="inline-flex items-center gap-1.5 rounded-full border border-aqua/45 bg-[#03090d]/80 px-3 py-1.5 text-[0.62rem] font-semibold uppercase tracking-[0.2em] text-aqua backdrop-blur-sm">
-            <span aria-hidden className="h-1.5 w-1.5 animate-pulse rounded-full bg-aqua" />
-            {labels.badge}
-          </span>
-        </div>
-
-        {/* Top-right — scene dots (which of the 3 cases) */}
-        <div aria-hidden className="absolute right-[3.5%] top-[5%] flex items-center gap-1.5">
-          {Array.from({ length: total }, (_, d) => (
-            <span
-              key={d}
-              className={`h-1.5 rounded-full transition-all duration-300 ${
-                d === index ? "w-5 bg-aqua" : "w-1.5 bg-white/30"
-              }`}
-            />
-          ))}
-        </div>
-
-        {/* PRIMA / DOPO status chip — flips as the scan passes */}
-        <div className="pointer-events-none absolute left-1/2 top-[13%] -translate-x-1/2">
-          <span
-            className={[
-              "inline-block rounded-full border px-4 py-1.5 text-[0.72rem] font-bold uppercase tracking-[0.24em]",
-              "backdrop-blur-sm transition-all duration-500",
-              stage === "after"
-                ? "border-aqua bg-aqua/90 text-night shadow-[0_0_30px_rgba(79,179,191,0.75)]"
-                : "border-white/30 bg-[#03090d]/75 text-white/85",
-            ].join(" ")}
-          >
-            {stage === "after" ? labels.after : labels.before}
-          </span>
-        </div>
-
-        {/* Bottom bar — case title + CTA */}
-        <div className="absolute inset-x-0 bottom-0 flex flex-wrap items-center justify-center gap-x-4 gap-y-2 px-[16%] pb-[4.5%]">
-          <p className="text-center text-sm font-semibold leading-tight text-white drop-shadow sm:text-base">
-            {item.title}
-          </p>
-          <Link
-            href={item.href}
-            className="inline-flex items-center gap-1.5 rounded-full border border-aqua/60 bg-[#06141b]/80 px-4 py-1.5 text-xs font-semibold text-aqua backdrop-blur-sm transition-all duration-300 hover:bg-aqua hover:text-night"
-          >
-            {labels.viewCase} <span aria-hidden>→</span>
-          </Link>
-        </div>
+        {/* PRIMA / DOPO chips — stacked, crossfaded by the loop */}
+        <span
+          className={`aln-chip-before ${chipBase} border-white/30 bg-[#03090d]/75 text-white/85`}
+          style={{ opacity: 1, animation: anim("alnChipBefore", "ease") }}
+        >
+          {labels.before}
+        </span>
+        <span
+          className={`aln-chip-after ${chipBase} border-aqua bg-aqua/90 text-night shadow-[0_0_22px_rgba(79,179,191,0.7)]`}
+          style={{ opacity: 0, animation: anim("alnChipAfter", "ease") }}
+        >
+          {labels.after}
+        </span>
       </div>
-    </motion.div>
+
+      {/* Caption bar — outside the photo, always legible */}
+      <div className="flex items-center justify-between gap-3 px-4 py-3.5">
+        <h3 className="min-w-0 text-sm font-semibold leading-snug text-white">
+          {item.title}
+        </h3>
+        <Link
+          href={item.href}
+          className="shrink-0 rounded-full border border-aqua/55 px-3.5 py-1.5 text-xs font-semibold text-aqua transition-all duration-300 hover:bg-aqua hover:text-night"
+        >
+          {labels.viewCase} <span aria-hidden>→</span>
+        </Link>
+      </div>
+    </article>
   );
 }

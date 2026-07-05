@@ -25,13 +25,14 @@ export type DigitalSmileUi = {
   mobileHeading: string;
   mobileIntro: string;
   closingEyebrow: string;
-  /** Labels for the real before/after case showcase mixed into the hero. */
+  /** Labels for the real before/after case showcase band below the hero. */
   showcase: {
     badge: string;
     before: string;
     after: string;
     viewCase: string;
     proof: string;
+    bandTitle: string;
   };
 };
 
@@ -181,11 +182,12 @@ export const digitalSmileUi: Record<Locale, DigitalSmileUi> = {
     mobileIntro: "Tutte le sezioni restano accessibili con un tocco, in un formato più leggero.",
     closingEyebrow: "Il prossimo passo",
     showcase: {
-      badge: "Caso reale",
+      badge: "Casi reali",
       before: "Prima",
       after: "Dopo",
       viewCase: "Guarda il caso",
       proof: "Risultati reali documentati. Nessuna simulazione.",
+      bandTitle: "Da affollamento grave a sorriso allineato.",
     },
   },
   en: {
@@ -200,11 +202,12 @@ export const digitalSmileUi: Record<Locale, DigitalSmileUi> = {
     mobileIntro: "Every section remains one tap away in a lighter, mobile-first format.",
     closingEyebrow: "The next step",
     showcase: {
-      badge: "Real case",
+      badge: "Real cases",
       before: "Before",
       after: "After",
       viewCase: "View the case",
       proof: "Real, documented results. No simulations.",
+      bandTitle: "From severe crowding to an aligned smile.",
     },
   },
   es: {
@@ -219,11 +222,12 @@ export const digitalSmileUi: Record<Locale, DigitalSmileUi> = {
     mobileIntro: "Todas las secciones siguen accesibles con un toque, en un formato más ligero.",
     closingEyebrow: "El siguiente paso",
     showcase: {
-      badge: "Caso real",
+      badge: "Casos reales",
       before: "Antes",
       after: "Después",
       viewCase: "Ver el caso",
       proof: "Resultados reales documentados. Sin simulaciones.",
+      bandTitle: "De apiñamiento severo a sonrisa alineada.",
     },
   },
 };

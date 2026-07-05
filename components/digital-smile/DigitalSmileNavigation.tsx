@@ -13,7 +13,8 @@ import type { DigitalSmileUi } from "@/content/digitalSmileNavigation";
 import { SectionBrandIcon } from "@/components/icons/SectionBrandIcon";
 import { SpeakerIcon } from "@/components/icons/BrandIcons";
 import { Button } from "@/components/ui/Button";
-import { HeroScenes, type ShowcaseItem } from "./CaseShowcase";
+import { AlignerSequence } from "./AlignerSequence";
+import { CaseShowcaseBand, type ShowcaseItem } from "./CaseShowcase";
 
 export type SmileJourneyItem = {
   id: string;
@@ -201,15 +202,14 @@ function SectionStrip({ items, activeId, ui, onActivate }: {
 }
 
 // ─── Mobile fallback ──────────────────────────────────────────────────────────
-function MobileFallback({ items, ui, showcase, reducedMotion }: {
-  items: SmileJourneyItem[]; ui: DigitalSmileUi; showcase: ShowcaseItem[];
-  reducedMotion: boolean;
+function MobileFallback({ items, ui, reducedMotion }: {
+  items: SmileJourneyItem[]; ui: DigitalSmileUi; reducedMotion: boolean;
 }) {
   return (
     <div className="lg:hidden">
       <div className="relative mt-4 overflow-hidden rounded-[1.75rem] border border-white/10 bg-[radial-gradient(circle_at_50%_60%,rgba(26,122,140,0.16),transparent_62%)]">
         <div className="bg-technical-grid pointer-events-none absolute inset-0 opacity-40" />
-        <HeroScenes items={showcase} labels={ui.showcase} reducedMotion={reducedMotion} />
+        <AlignerSequence reducedMotion={reducedMotion} />
       </div>
       <h2 className="mt-7 text-2xl font-semibold text-white">{ui.mobileHeading}</h2>
       <p className="mt-2 text-sm leading-7 text-white/58">{ui.mobileIntro}</p>
@@ -290,7 +290,7 @@ export function DigitalSmileNavigation({
             {/* Right: animated panel + orbiting selection markers + section strip */}
             <div className="hidden min-w-0 flex-col gap-2 lg:flex">
               <div className="relative mx-auto w-full max-w-[790px] 2xl:max-w-[960px]">
-                <HeroScenes items={showcase} labels={ui.showcase} reducedMotion={reducedMotion} />
+                <AlignerSequence reducedMotion={reducedMotion} />
                 <nav aria-label={ui.sceneLabel} className="pointer-events-none absolute inset-0">
                   {items.map((item, i) => (
                     <Marker
@@ -308,10 +308,13 @@ export function DigitalSmileNavigation({
 
           {/* Mobile */}
           <div className="px-6 pb-10 pt-2 lg:hidden">
-            <MobileFallback items={items} ui={ui} showcase={showcase} reducedMotion={reducedMotion} />
+            <MobileFallback items={items} ui={ui} reducedMotion={reducedMotion} />
           </div>
         </div>
       </section>
+
+      {/* Real before/after transformations — compact cards below the hero */}
+      <CaseShowcaseBand items={showcase} labels={ui.showcase} />
 
       {/* Closing CTA */}
       <section className="relative overflow-hidden bg-[#061016] text-canvas">
