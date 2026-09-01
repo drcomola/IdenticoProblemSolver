@@ -100,6 +100,22 @@ export type Block =
       url?: string;
       linkLabel?: string;
     }
+  | {
+      /** Online course / webinar cards linking to an external training platform. */
+      type: "courses";
+      heading: string;
+      intro?: string;
+      items: {
+        provider: string;
+        title: string;
+        description?: string;
+        image: string;
+        imageAlt?: string;
+        href: string;
+        meta?: string[];
+        linkLabel: string;
+      }[];
+    }
   | { type: "faq"; heading?: string; items: FaqEntry[] }
   | {
       type: "cases";

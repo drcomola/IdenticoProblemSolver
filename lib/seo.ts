@@ -88,12 +88,24 @@ export function buildPageMetadata({
 /* JSON-LD                                                             */
 /* ------------------------------------------------------------------ */
 
+/**
+ * Authoritative external profiles that establish the same real-world entity.
+ * Google uses `sameAs` to consolidate the "Giorgio Comola" knowledge entity —
+ * add every verified professional/social profile here as it becomes available
+ * (LinkedIn, Doctolist/iDoctors, Align/Invisalign provider page, etc.).
+ */
+const SAME_AS: string[] = [
+  "https://www.instagram.com/dr.gio92/",
+  "https://ohi-s.com/webinars-courses/178602/",
+];
+
 /** Person schema for Dr. Giorgio Comola — emitted site-wide in the locale layout. */
 export function personJsonLd() {
   return {
     "@context": "https://schema.org",
     "@type": "Person",
     name: "Giorgio Comola",
+    alternateName: "Dr. Giorgio Comola",
     honorificPrefix: "Dr.",
     jobTitle: "Orthodontist",
     description:
@@ -106,9 +118,63 @@ export function personJsonLd() {
       "Invisalign",
       "ClinCheck",
       "Orthodontic Biomechanics",
+      "Interdisciplinary Treatment Planning",
+      "AI in Dentistry",
       "Clinical Education",
     ],
-    sameAs: [] as string[],
+    knowsLanguage: ["it", "en", "es"],
+    sameAs: SAME_AS,
+  };
+}
+
+type CourseInput = {
+  name: string;
+  description: string;
+  url: string;
+  providerName: string;
+  providerUrl?: string;
+  image?: string;
+  /** e.g. "PT2H44M" — ISO 8601 duration. */
+  duration?: string;
+  inLanguage?: string[];
+};
+
+/**
+ * Course schema — associates Dr. Comola (as instructor) with an educational
+ * offering. Emitted on the education page. Reinforces the entity + topical
+ * relevance ("orthodontics", "Invisalign", "digital diagnostics").
+ */
+export function courseJsonLd(course: CourseInput) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "Course",
+    name: course.name,
+    description: course.description,
+    url: course.url,
+    ...(course.image ? { image: course.image } : {}),
+    ...(course.inLanguage ? { inLanguage: course.inLanguage } : {}),
+    provider: {
+      "@type": "Organization",
+      name: course.providerName,
+      ...(course.providerUrl ? { url: course.providerUrl } : {}),
+    },
+    instructor: {
+      "@type": "Person",
+      name: "Giorgio Comola",
+      url: SITE_URL,
+    },
+    hasCourseInstance: {
+      "@type": "CourseInstance",
+      courseMode: "online",
+      courseWorkload: course.duration ?? undefined,
+    },
+    about: [
+      "Orthodontics",
+      "Digital Orthodontics",
+      "Invisalign",
+      "AI diagnostics",
+      "Interdisciplinary treatment planning",
+    ],
   };
 }
 

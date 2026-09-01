@@ -658,6 +658,26 @@ export const colleaguesSectionsIt: AudienceSections = {
         body: "Ridurre l'improvvisazione. Aumentare la capacità di diagnosi, prescrizione, staging e controllo clinico.",
       },
       {
+        type: "courses",
+        heading: "Corsi online",
+        intro: "Formazione on-demand, accessibile ovunque e con crediti formativi.",
+        items: [
+          {
+            provider: "OHI-S · Corso online",
+            title:
+              "AI-powered digital diagnostics and interdisciplinary treatment planning in orthodontics",
+            description:
+              "Un workflow digitale pratico che combina diagnostica con intelligenza artificiale, record 3D e pianificazione interdisciplinare per decisioni ortodontiche più prevedibili.",
+            image: "/images/courses/ohi-s-ai-digital-diagnostics.jpg",
+            imageAlt:
+              "Locandina del corso OHI-S del Dr. Giorgio Comola: diagnostica digitale con AI e pianificazione interdisciplinare in ortodonzia",
+            href: "https://ohi-s.com/webinars-courses/178602/?webinar=178602",
+            meta: ["3 lezioni · 2h 44m", "On-demand", "2.25 crediti ADA CERP", "7 lingue"],
+            linkLabel: "Vai al corso su OHI-S",
+          },
+        ],
+      },
+      {
         type: "imageGallery",
         images: [
           {

@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 import Image from "next/image";
 import { isLocale, type Locale } from "@/lib/i18n";
 import { getSection } from "@/content";
-import { buildPageMetadata, faqPageJsonLd } from "@/lib/seo";
+import { buildPageMetadata, faqPageJsonLd, courseJsonLd, SITE_URL } from "@/lib/seo";
 import { resolveCtaHref } from "@/lib/links";
 import {
   audienceFromSlug,
@@ -249,6 +249,7 @@ export default async function SectionPage({ params }: { params: Params }) {
   }
 
   const faqBlock = data.blocks.find((b) => b.type === "faq");
+  const coursesBlock = data.blocks.find((b) => b.type === "courses");
   const heroImage = heroImages[sec];
 
   // Patient clinical-cases page → browse-by-category + "find a smile like yours".
@@ -330,6 +331,23 @@ export default async function SectionPage({ params }: { params: Params }) {
       {faqBlock && faqBlock.type === "faq" ? (
         <JsonLd data={faqPageJsonLd(faqBlock.items)} />
       ) : null}
+
+      {coursesBlock && coursesBlock.type === "courses"
+        ? coursesBlock.items.map((course) => (
+            <JsonLd
+              key={course.href}
+              data={courseJsonLd({
+                name: course.title,
+                description: course.description ?? data.subtitle,
+                url: course.href,
+                providerName: course.provider.split("·")[0].trim(),
+                providerUrl: new URL(course.href).origin,
+                image: `${SITE_URL}${course.image}`,
+                inLanguage: ["en", "it", "es"],
+              })}
+            />
+          ))
+        : null}
     </>
   );
 }

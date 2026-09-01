@@ -491,6 +491,78 @@ function renderBlock(
         </Reveal>
       );
 
+    case "courses":
+      return (
+        <>
+          <Reveal>
+            <h2 className="text-2xl font-semibold text-teal-deep sm:text-3xl">
+              {block.heading}
+            </h2>
+          </Reveal>
+          {block.intro ? (
+            <Reveal>
+              <p className="mt-4 max-w-2xl leading-relaxed text-ink/70">{block.intro}</p>
+            </Reveal>
+          ) : null}
+          <div className="mt-10 grid gap-6">
+            {block.items.map((course, i) => (
+              <Reveal key={course.href} delay={i * 0.05}>
+                <article className="grid overflow-hidden rounded-2xl border border-titanium/60 bg-white shadow-soft md:grid-cols-[minmax(0,1.05fr)_minmax(0,1fr)]">
+                  <a
+                    href={course.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="relative block bg-teal-deep/[0.04] p-4 sm:p-6"
+                    aria-label={course.title}
+                  >
+                    <div className="relative mx-auto aspect-[2/1] w-full max-w-xl">
+                      <Image
+                        src={course.image}
+                        alt={course.imageAlt ?? course.title}
+                        fill
+                        className="object-contain"
+                        sizes="(max-width: 768px) 100vw, 560px"
+                      />
+                    </div>
+                  </a>
+                  <div className="flex flex-col justify-center p-6 sm:p-8">
+                    <p className="text-xs font-semibold uppercase tracking-[0.18em] text-teal">
+                      {course.provider}
+                    </p>
+                    <h3 className="mt-2 text-xl font-semibold leading-snug text-teal-deep">
+                      {course.title}
+                    </h3>
+                    {course.description ? (
+                      <p className="mt-3 leading-relaxed text-ink/70">{course.description}</p>
+                    ) : null}
+                    {course.meta?.length ? (
+                      <ul className="mt-5 flex flex-wrap gap-2">
+                        {course.meta.map((m) => (
+                          <li
+                            key={m}
+                            className="rounded-full border border-titanium/70 bg-canvas px-3 py-1 text-xs font-medium text-ink/70"
+                          >
+                            {m}
+                          </li>
+                        ))}
+                      </ul>
+                    ) : null}
+                    <a
+                      href={course.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="mt-7 inline-flex w-fit items-center gap-1.5 rounded-full bg-teal-deep px-5 py-2.5 text-sm font-semibold text-canvas transition-colors hover:bg-teal"
+                    >
+                      {course.linkLabel} ↗
+                    </a>
+                  </div>
+                </article>
+              </Reveal>
+            ))}
+          </div>
+        </>
+      );
+
     case "faq":
       return (
         <div className="mx-auto max-w-3xl">

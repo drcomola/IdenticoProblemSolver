@@ -600,6 +600,26 @@ export const colleaguesSectionsEn: AudienceSections = {
         heading: "Objective",
         body: "Reduce improvisation. Increase diagnostic, prescription, staging and clinical control skills.",
       },
+      {
+        type: "courses",
+        heading: "Online courses",
+        intro: "On-demand education you can access anywhere, with CE credits.",
+        items: [
+          {
+            provider: "OHI-S · Online course",
+            title:
+              "AI-powered digital diagnostics and interdisciplinary treatment planning in orthodontics",
+            description:
+              "A practical digital workflow combining AI diagnostics, 3D records and interdisciplinary planning for more predictable orthodontic decisions.",
+            image: "/images/courses/ohi-s-ai-digital-diagnostics.jpg",
+            imageAlt:
+              "OHI-S course poster by Dr. Giorgio Comola: AI-powered digital diagnostics and interdisciplinary treatment planning in orthodontics",
+            href: "https://ohi-s.com/webinars-courses/178602/?webinar=178602",
+            meta: ["3 lessons · 2h 44m", "On-demand", "2.25 ADA CERP credits", "7 languages"],
+            linkLabel: "Go to the course on OHI-S",
+          },
+        ],
+      },
     ],
     primaryCta: c("consulting", "Discuss your pathway"),
     secondaryCta: c("private-courses", "Discover private courses"),
