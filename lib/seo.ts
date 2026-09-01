@@ -14,7 +14,7 @@ import { type Locale, defaultLocale, localeHtmlLang } from "./i18n";
 
 /** Public site origin. Override per-environment via NEXT_PUBLIC_SITE_URL. */
 export const SITE_URL = (
-  process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.giorgiocomola.com"
+  process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.identicomed.com"
 ).replace(/\/$/, "");
 
 export const SITE_NAME = "Dr. Giorgio Comola";

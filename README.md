@@ -22,8 +22,8 @@ npm run lint       # ESLint (next/core-web-vitals)
 npm run typecheck  # tsc --noEmit
 ```
 
-> Imposta l'origine pubblica con `NEXT_PUBLIC_SITE_URL` (es. su Vercel).
-> Default: `https://www.giorgiocomola.com` — usato per canonical, hreflang, sitemap e OG.
+> Imposta l'origine pubblica con `NEXT_PUBLIC_SITE_URL` (es. su Netlify).
+> Default: `https://www.identicomed.com` — usato per canonical, hreflang, sitemap e OG.
 
 ## Struttura del progetto
 
@@ -156,7 +156,7 @@ Per attivarlo:
 
 ## Assunzioni
 
-- Dominio di produzione provvisorio: `https://www.giorgiocomola.com` (modificabile via env).
+- Dominio di produzione: `https://www.identicomed.com` (modificabile via env `NEXT_PUBLIC_SITE_URL`).
 - `/` è la **welcome gateway** (lingua + percorso); l'italiano è la lingua di default e `x-default`.
   Dalla welcome il percorso porta direttamente alla home di pubblico in quella lingua
   (es. `/it/pazienti`). La landing di lingua `/it` resta raggiungibile dall'header.
