@@ -62,14 +62,6 @@ export type LandingContent = {
 
 export type FaqEntry = { question: string; answer: string };
 
-export type FormField = {
-  name: string;
-  label: string;
-  type?: "text" | "email" | "tel" | "textarea" | "select";
-  required?: boolean;
-  options?: string[];
-};
-
 /** A section page is composed of an ordered list of typed blocks. */
 export type Block =
   | { type: "list"; heading: string; items: string[]; columns?: 2 | 3 }
@@ -126,10 +118,6 @@ export type Block =
   | { type: "clinics"; heading: string; steps: string[]; note?: string }
   | {
       type: "form";
-      heading?: string;
-      fields: FormField[];
-      microcopy?: string;
-      submitLabel: string;
     }
   | {
       type: "game";
@@ -191,17 +179,6 @@ export type Dictionary = {
     alignerSupport: { label: string; description: string };
     enter: string;
   };
-  form: {
-    success: string;
-    /** Shown when a server-side submission fails. */
-    error: string;
-    consent: string;
-    /** Subject lines for the request emails. */
-    patientSubject: string;
-    colleagueSubject: string;
-    /** Hint shown near the submit button. */
-    mailtoHint: string;
-  };
   clinics: {
     call: string;
     whatsapp: string;
@@ -220,27 +197,6 @@ export type Dictionary = {
     /** CTA on each clinic card → /prenota?sede=<bookingSlug>. */
     bookHere: string;
   };
-  /** Patient appointment booking form. */
-  booking: {
-    clinicLabel: string;
-    clinicPlaceholder: string;
-    firstName: string;
-    lastName: string;
-    phone: string;
-    email: string;
-    age: string;
-    city: string;
-    xrays: string;
-    xraysYes: string;
-    xraysNo: string;
-    reason: string;
-    consent: string;
-    submit: string;
-    sending: string;
-    success: string;
-    error: string;
-    requiredHint: string;
-  };
   footer: {
     sectionsTitle: string;
     languagesTitle: string;
@@ -250,12 +206,6 @@ export type Dictionary = {
     disclaimer: string;
     medicalNote: string;
     rights: string;
-  };
-  cookie: {
-    message: string;
-    accept: string;
-    essential: string;
-    more: string;
   };
   skipToContent: string;
 };

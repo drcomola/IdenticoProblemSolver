@@ -29,12 +29,12 @@ function alternatesLanguages(map: AlternateMap): Record<string, string> {
  * they are built (see lib/routes.ts → phase1Sections).
  */
 export default function sitemap(): MetadataRoute.Sitemap {
-  const entries: MetadataRoute.Sitemap = [];
+  const entries: MetadataRoute.Sitemap = ["/it/legal/professionista", "/it/legal/accessibilita"].map(path=>({url:abs(path)}));
   const lastModified = new Date();
 
   for (const locale of locales) {
     entries.push({
-      url: abs(localeHomePath(locale)),
+      url: abs(locale==="it"?"/":localeHomePath(locale)),
       lastModified,
       changeFrequency: "monthly",
       priority: 1,

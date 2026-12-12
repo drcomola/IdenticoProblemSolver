@@ -13,8 +13,8 @@ import { ContentCard } from "../ui/ContentCard";
 import { CaseCard } from "../ui/CaseCard";
 import { ClinicsDirectory } from "../ui/ClinicsDirectory";
 import { FAQAccordion } from "../ui/FAQAccordion";
-import { ContactForm } from "../ui/ContactForm";
-import { AppointmentForm, type ClinicChoice } from "../booking/AppointmentForm";
+
+import { AppointmentForm } from "../booking/AppointmentForm";
 import { PatientExpertProgram } from "../patient-expert/PatientExpertProgram";
 import {
   BiomechanicsIcon,
@@ -146,19 +146,19 @@ const proofCopy: Record<Locale, { value: string; label: string; icon: BrandIconC
     { value: "2000+", label: "casi Invisalign pianificati e trattati", icon: CasesIcon },
     { value: "Diamond Apex", label: "Provider Invisalign dal 2021", icon: DiamondProviderIcon },
     { value: "Align Faculty", label: "Speaker e Mentor dal 2021", icon: FacultyIcon },
-    { value: "18+ studi", label: "nel network clinico del Nord Italia", icon: ClinicsIcon },
+    { value: "15 studi", label: "nel network clinico del Nord Italia", icon: ClinicsIcon },
   ],
   en: [
     { value: "2000+", label: "Invisalign cases planned and treated", icon: CasesIcon },
     { value: "Diamond Apex", label: "Invisalign Provider since 2021", icon: DiamondProviderIcon },
     { value: "Align Faculty", label: "Speaker & Mentor since 2021", icon: FacultyIcon },
-    { value: "18+ clinics", label: "in the clinical network", icon: ClinicsIcon },
+    { value: "15 clinics", label: "in the clinical network", icon: ClinicsIcon },
   ],
   es: [
     { value: "2000+", label: "casos Invisalign planificados y tratados", icon: CasesIcon },
     { value: "Diamond Apex", label: "Provider Invisalign desde 2021", icon: DiamondProviderIcon },
     { value: "Align Faculty", label: "Speaker y Mentor desde 2021", icon: FacultyIcon },
-    { value: "18+ clínicas", label: "en la red clínica del norte de Italia", icon: ClinicsIcon },
+    { value: "15 clínicas", label: "en la red clínica del norte de Italia", icon: ClinicsIcon },
   ],
 };
 
@@ -168,7 +168,7 @@ const aboutHighlightCards: Record<Locale, IconCardData[]> = {
     { title: "Align Faculty Speaker", body: "Formazione e mentorship per colleghi in Europa dal 2021.", icon: FacultyIcon },
     { title: "International Speaker", body: "Relazioni cliniche in congressi europei e globali.", icon: InternationalSpeakerIcon },
     { title: "2000+ casi Invisalign", body: "Pianificati e trattati con controllo clinico diretto.", icon: CasesIcon },
-    { title: "18+ studi nel network", body: "Collaborazioni cliniche attive nel Nord Italia.", icon: ClinicsIcon },
+    { title: "15 studi nel network", body: "Collaborazioni cliniche attive nel Nord Italia.", icon: ClinicsIcon },
     { title: "SAS Mentor", body: "Smart Aligner Service per Spagna, Italia e Polonia dal 2024.", icon: InnovationIcon },
   ],
   en: [
@@ -176,7 +176,7 @@ const aboutHighlightCards: Record<Locale, IconCardData[]> = {
     { title: "Align Faculty Speaker", body: "Education and mentorship for colleagues across Europe since 2021.", icon: FacultyIcon },
     { title: "International Speaker", body: "Clinical lectures at European and global congresses.", icon: InternationalSpeakerIcon },
     { title: "2000+ Invisalign cases", body: "Planned and treated with direct clinical control.", icon: CasesIcon },
-    { title: "18+ clinics in network", body: "Active clinical collaborations in Northern Italy.", icon: ClinicsIcon },
+    { title: "15 clinics in network", body: "Active clinical collaborations in Northern Italy.", icon: ClinicsIcon },
     { title: "SAS Mentor", body: "Smart Aligner Service for Spain, Italy and Poland since 2024.", icon: InnovationIcon },
   ],
   es: [
@@ -184,7 +184,7 @@ const aboutHighlightCards: Record<Locale, IconCardData[]> = {
     { title: "Align Faculty Speaker", body: "Formación y mentoring para colegas en Europa desde 2021.", icon: FacultyIcon },
     { title: "International Speaker", body: "Conferencias clínicas en congresos europeos y globales.", icon: InternationalSpeakerIcon },
     { title: "2000+ casos Invisalign", body: "Planificados y tratados con control clínico directo.", icon: CasesIcon },
-    { title: "18+ clínicas en red", body: "Colaboraciones clínicas activas en el norte de Italia.", icon: ClinicsIcon },
+    { title: "15 clínicas en red", body: "Colaboraciones clínicas activas en el norte de Italia.", icon: ClinicsIcon },
     { title: "SAS Mentor", body: "Smart Aligner Service para España, Italia y Polonia desde 2024.", icon: InnovationIcon },
   ],
 };
@@ -467,17 +467,6 @@ function renderBlock(
               </p>
             ) : null}
             {block.url ? (
-              <div className="mt-8 overflow-hidden rounded-xl border border-titanium/60">
-                <iframe
-                  src={block.url}
-                  title={block.heading ?? block.logoAlt ?? "Embed"}
-                  loading="lazy"
-                  referrerPolicy="no-referrer-when-downgrade"
-                  className="h-[520px] w-full bg-white"
-                />
-              </div>
-            ) : null}
-            {block.url ? (
               <a
                 href={block.url}
                 target="_blank"
@@ -669,56 +658,8 @@ function renderBlock(
         </>
       );
 
-    case "form": {
-      const isPatient = audience === "patients";
-
-      // Patients → dedicated booking form that submits to the Netlify Function
-      // (recipient resolved server-side from the chosen clinic).
-      if (isPatient) {
-        const clinicChoices: ClinicChoice[] = clinics.map((c) => ({
-          id: c.id,
-          bookingSlug: c.bookingSlug,
-          name: c.name,
-          city: c.city,
-        }));
-        return (
-          <div className="mx-auto max-w-2xl">
-            <Reveal>
-              <AppointmentForm
-                locale={locale}
-                labels={dict.booking}
-                clinics={clinicChoices}
-                microcopy={block.microcopy}
-                submitLabel={block.submitLabel}
-              />
-            </Reveal>
-          </div>
-        );
-      }
-
-      // Colleagues → general contact form (also server-side, no mailto).
-      return (
-        <div className="mx-auto max-w-2xl">
-          {block.microcopy ? (
-            <Reveal>
-              <p className="mb-8 text-center text-ink/70">{block.microcopy}</p>
-            </Reveal>
-          ) : null}
-          <Reveal>
-            <ContactForm
-              fields={block.fields}
-              submitLabel={block.submitLabel}
-              successMessage={dict.form.success}
-              errorMessage={dict.form.error}
-              consentLabel={dict.form.consent}
-              subject={dict.form.colleagueSubject}
-              hint={dict.form.mailtoHint}
-            />
-          </Reveal>
-        </div>
-      );
-    }
-
+    case "form":
+      return <AppointmentForm locale={locale} choices={audience==="patients"?clinics.map(c=>({name:c.name,city:c.city,slug:c.bookingSlug,central:!c.email?.trim()})):undefined} />;
     case "game":
       return (
         <Reveal className="mx-auto max-w-6xl">

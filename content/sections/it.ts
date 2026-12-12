@@ -14,7 +14,7 @@ const c = (section: string, label: string): Cta => ({
 export const patientsSectionsIt: AudienceSections = {
   about: {
     seo: {
-      title: "Chi è il Dr. Giorgio Comola | Ortodontista digitale",
+      title: "Chi è il Dr. Giorgio Comola | Ortodonzia digitale",
       description:
         "Ortodonzia digitale, allineatori trasparenti e pianificazione clinica avanzata per bambini, adolescenti e adulti.",
     },
@@ -64,14 +64,14 @@ export const patientsSectionsIt: AudienceSections = {
         items: [
           "Laurea presso Universidad Alfonso X el Sabio, Madrid, nel 2016.",
           "Certificazione Invisalign dal 2017.",
-          "Diamond II Provider nel 2018, a 26 anni.",
+          "Diamond II Provider nel 2018.",
           "Diamond Apex Provider dal 2021.",
           "Align Faculty Speaker dal 2021 e Align Mentor dal 2022.",
           "Co-fondatore di iDenTiCo_Med nel 2023.",
           "Smart Aligner Service Mentor per Spagna, Italia e Polonia dal 2024.",
           "Oltre 2000 pazienti trattati con sistema Invisalign.",
           "Oltre 1000 Treatment Planning Services completati.",
-          "Collaborazione clinica con 18 studi nel Nord Italia.",
+          "Collaborazioni cliniche in diverse città italiane.",
           "Socio SIDO.",
         ],
         columns: 3,
@@ -209,7 +209,7 @@ export const patientsSectionsIt: AudienceSections = {
       },
     ],
     primaryCta: p("book", "Prenota una valutazione digitale"),
-    secondaryCta: p("invisalign", "Scopri Invisalign"),
+    secondaryCta: p("invisalign", "Informazioni sugli allineatori"),
   },
 
   invisalign: {
@@ -220,11 +220,11 @@ export const patientsSectionsIt: AudienceSections = {
     },
     h1: "Allineatori trasparenti. Controllo clinico reale.",
     subtitle:
-      "Invisalign non è una mascherina. È una terapia ortodontica che richiede diagnosi, pianificazione e controllo.",
+      "La scelta di un sistema di allineatori richiede una valutazione individuale. Invisalign è uno dei sistemi utilizzati.",
     blocks: [
       {
         type: "list",
-        heading: "Cosa puoi trattare",
+        heading: "Situazioni da valutare",
         items: [
           "Affollamento dentale.",
           "Denti storti nell'adulto.",
@@ -260,7 +260,7 @@ export const patientsSectionsIt: AudienceSections = {
         body: "La qualità non dipende solo dal software. Dipende da chi pianifica il movimento, da come viene controllato il caso e dalla collaborazione del paziente.",
       },
     ],
-    primaryCta: p("book", "Valuta se Invisalign è indicato per te"),
+    primaryCta: p("book", "Richiedi una visita"),
     secondaryCta: p("clinical-cases", "Vedi casi clinici"),
   },
 
@@ -283,7 +283,7 @@ export const patientsSectionsIt: AudienceSections = {
       },
     ],
     primaryCta: p("clinics", "Prenota una valutazione"),
-    secondaryCta: p("invisalign", "Scopri Invisalign"),
+    secondaryCta: p("invisalign", "Informazioni sugli allineatori"),
   },
 
   "patient-expert-program": {
@@ -403,7 +403,7 @@ export const patientsSectionsIt: AudienceSections = {
       },
     ],
     primaryCta: p("book", "Prenota una valutazione"),
-    secondaryCta: p("invisalign", "Scopri Invisalign"),
+    secondaryCta: p("invisalign", "Informazioni sugli allineatori"),
   },
 
   clinics: {
@@ -478,7 +478,7 @@ export const patientsSectionsIt: AudienceSections = {
       },
     ],
     primaryCta: p("book", "Prenota una visita"),
-    secondaryCta: p("invisalign", "Leggi Invisalign"),
+    secondaryCta: p("invisalign", "Informazioni sugli allineatori"),
   },
 
   "aligner-support": {
@@ -499,36 +499,14 @@ export const patientsSectionsIt: AudienceSections = {
     seo: {
       title: "Prenota una valutazione ortodontica | Dr. Giorgio Comola",
       description:
-        "Racconta cosa vuoi migliorare. Ti indirizzeremo verso la sede più adatta per la tua prima visita.",
+        "Scegli una sede, indica il tuo nome e un recapito per richiedere una visita.",
     },
     h1: "Prenota una valutazione ortodontica.",
     subtitle:
-      "Racconta cosa vuoi migliorare. Ti indirizzeremo verso la sede più adatta.",
+      "Scegli una sede, indica il tuo nome e un recapito per richiedere una visita.",
     blocks: [
       {
         type: "form",
-        microcopy:
-          "Compila il form. Verrai ricontattato dalla segreteria per definire sede, disponibilità e documentazione utile.",
-        submitLabel: "Invia richiesta di visita",
-        fields: [
-          { name: "name", label: "Nome e cognome", required: true },
-          { name: "phone", label: "Telefono", type: "tel", required: true },
-          { name: "email", label: "Email", type: "email", required: true },
-          { name: "city", label: "Città preferita" },
-          { name: "age", label: "Età del paziente" },
-          {
-            name: "scans",
-            label: "Hai già radiografie o scansioni?",
-            type: "select",
-            options: ["Sì", "No"],
-          },
-          {
-            name: "reason",
-            label: "Motivo della richiesta",
-            type: "textarea",
-            required: true,
-          },
-        ],
       },
     ],
     primaryCta: p("faq", "Consulta le FAQ"),
@@ -606,7 +584,7 @@ export const colleaguesSectionsIt: AudienceSections = {
         items: [
           "Oltre 2000 pazienti trattati con sistema Invisalign.",
           "Oltre 1000 Treatment Planning Services completati.",
-          "Collaborazione con 18 studi nel Nord Italia.",
+          "Collaborazioni cliniche in diverse città italiane.",
           "Socio SIDO.",
           "Percorso personale con Invisalign iniziato fin dall'infanzia, grazie all'esperienza pionieristica del padre con il sistema in Italia.",
           "Interesse trasversale per tecnologia, comunicazione, programmazione e pianificazione clinica.",
@@ -747,7 +725,7 @@ export const colleaguesSectionsIt: AudienceSections = {
       },
     ],
     primaryCta: c("consulting", "Richiedi un corso privato"),
-    secondaryCta: c("consulting", "Invia un caso da discutere"),
+    secondaryCta: c("consulting", "Come richiedere un confronto"),
   },
 
   "sas-courses": {
@@ -882,33 +860,6 @@ export const colleaguesSectionsIt: AudienceSections = {
       },
       {
         type: "form",
-        microcopy:
-          "Invia le informazioni essenziali del caso. L'obiettivo è arrivare a una strategia chiara, non a una lista infinita di modifiche.",
-        submitLabel: "Richiedi consulenza",
-        fields: [
-          { name: "name", label: "Nome e cognome", required: true },
-          { name: "email", label: "Email", type: "email", required: true },
-          { name: "phone", label: "Telefono (opzionale)", type: "tel" },
-          { name: "studio", label: "Studio / città" },
-          {
-            name: "requestType",
-            label: "Tipo di richiesta",
-            type: "select",
-            required: true,
-            options: [
-              "Corso privato",
-              "Mentorship",
-              "Consulenza ClinCheck",
-              "Corsi SAS",
-            ],
-          },
-          {
-            name: "message",
-            label: "Messaggio",
-            type: "textarea",
-            required: true,
-          },
-        ],
       },
     ],
     primaryCta: c("education", "Scopri la formazione"),

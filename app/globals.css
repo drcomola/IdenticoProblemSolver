@@ -103,3 +103,5 @@
     scroll-behavior: auto !important;
   }
 }
+
+.fontBody{--font-sans:"Inter Variable"} .fontTitle{--font-display:"Playfair Display Variable"}

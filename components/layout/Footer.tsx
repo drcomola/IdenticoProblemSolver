@@ -104,8 +104,7 @@ export function Footer({ locale }: { locale: Locale }) {
           </p>
           <p className="mt-4 text-xs leading-relaxed text-canvas/[0.38]">
             {PRACTITIONER.name} - {PRACTITIONER.address}, {PRACTITIONER.zip}{" "}
-            {PRACTITIONER.city} - P.IVA {PRACTITIONER.vat} - C.F.{" "}
-            {PRACTITIONER.fiscalCode}
+            {PRACTITIONER.city} - P.IVA {PRACTITIONER.vat} · Albo Odontoiatri Genova n. 1750
           </p>
           <p className="mt-2 text-xs text-canvas/[0.38]">
             (c) {year} {dict.brandName}. {dict.footer.rights}

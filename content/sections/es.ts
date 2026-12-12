@@ -61,7 +61,7 @@ export const patientsSectionsEs: AudienceSections = {
           "Smart Aligner Service Mentor para España, Italia y Polonia desde 2024.",
           "Más de 2000 pacientes tratados con el sistema Invisalign.",
           "Más de 1000 Treatment Planning Services completados.",
-          "Colaboración clínica con 18 clínicas del norte de Italia.",
+          "Colaboración clínica con 15 clínicas del norte de Italia.",
           "Miembro de SIDO.",
         ],
         columns: 3,
@@ -454,36 +454,14 @@ export const patientsSectionsEs: AudienceSections = {
     seo: {
       title: "Reserva una valoración ortodóncica | Dr. Giorgio Comola",
       description:
-        "Cuéntanos qué quieres mejorar. Te orientaremos hacia la sede más adecuada para tu primera visita.",
+        "Elige la clínica e indica el nombre y un medio de contacto.",
     },
     h1: "Reserva una valoración ortodóncica.",
     subtitle:
-      "Cuéntanos qué quieres mejorar. Te orientaremos hacia la sede más adecuada.",
+      "Elige la clínica e indica el nombre y un medio de contacto.",
     blocks: [
       {
         type: "form",
-        microcopy:
-          "Completa el formulario. La secretaría te contactará para definir sede, disponibilidad y documentación útil.",
-        submitLabel: "Enviar solicitud de visita",
-        fields: [
-          { name: "name", label: "Nombre y apellidos", required: true },
-          { name: "phone", label: "Teléfono", type: "tel", required: true },
-          { name: "email", label: "Email", type: "email", required: true },
-          { name: "city", label: "Ciudad preferida" },
-          { name: "age", label: "Edad del paciente" },
-          {
-            name: "scans",
-            label: "¿Tienes radiografías o escaneos?",
-            type: "select",
-            options: ["Sí", "No"],
-          },
-          {
-            name: "reason",
-            label: "Motivo de la solicitud",
-            type: "textarea",
-            required: true,
-          },
-        ],
       },
     ],
     primaryCta: p("faq", "Leer FAQ"),
@@ -549,7 +527,7 @@ export const colleaguesSectionsEs: AudienceSections = {
         items: [
           "Más de 2000 pacientes tratados con el sistema Invisalign.",
           "Más de 1000 Treatment Planning Services completados.",
-          "Colaboración con 18 clínicas del norte de Italia.",
+          "Colaboración con 15 clínicas del norte de Italia.",
           "Miembro de SIDO.",
           "Conexión personal con Invisalign desde la infancia, gracias a la adopción temprana del sistema por parte de su padre en Italia.",
           "Interés transversal por tecnología, comunicación, programación y planificación clínica.",
@@ -785,33 +763,6 @@ export const colleaguesSectionsEs: AudienceSections = {
       },
       {
         type: "form",
-        microcopy:
-          "Envía la información esencial del caso. El objetivo es llegar a una estrategia clara, no a una lista infinita de modificaciones.",
-        submitLabel: "Solicitar consultoría",
-        fields: [
-          { name: "name", label: "Nombre y apellidos", required: true },
-          { name: "email", label: "Email", type: "email", required: true },
-          { name: "phone", label: "Teléfono (opcional)", type: "tel" },
-          { name: "studio", label: "Clínica / ciudad" },
-          {
-            name: "requestType",
-            label: "Tipo de solicitud",
-            type: "select",
-            required: true,
-            options: [
-              "Curso privado",
-              "Mentoría",
-              "Consultoría ClinCheck",
-              "Cursos SAS",
-            ],
-          },
-          {
-            name: "message",
-            label: "Mensaje",
-            type: "textarea",
-            required: true,
-          },
-        ],
       },
     ],
     primaryCta: c("education", "Descubrir la formación"),

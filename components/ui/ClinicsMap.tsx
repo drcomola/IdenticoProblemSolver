@@ -1,7 +1,7 @@
 "use client";
 
 import "leaflet/dist/leaflet.css";
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import type { ClinicPoint } from "@/content/clinics";
 
 /**
@@ -11,6 +11,46 @@ import type { ClinicPoint } from "@/content/clinics";
  * clinic's exact location on Google Maps.
  */
 export function ClinicsMap({
+  spanish,
+  ...props
+}: {
+  points: ClinicPoint[];
+  linkLabel: string;
+  spanish: boolean;
+}) {
+  const [active, setActive] = useState(false);
+  return (
+    <div className="mb-8">
+      <p>
+        {spanish
+          ? "Al abrir el mapa, OpenStreetMap recibe tu IP y la zona consultada. Puedes elegir una clínica en la lista sin abrirlo."
+          : "Loading the map sends your IP and the map area to OpenStreetMap. You can use the list instead."}{" "}
+        <a
+          className="underline"
+          href={spanish ? "/es/legal/cookie" : "/en/legal/cookie"}
+        >
+          Cookies
+        </a>
+      </p>
+      <button
+        type="button"
+        className="my-3 rounded-xl bg-teal-deep p-3 text-white"
+        aria-expanded={active}
+        onClick={() => setActive(!active)}
+      >
+        {active
+          ? spanish
+            ? "Cerrar mapa"
+            : "Close map"
+          : spanish
+            ? "Cargar mapa"
+            : "Load map"}
+      </button>
+      {active && <MapTiles {...props} />}
+    </div>
+  );
+}
+function MapTiles({
   points,
   linkLabel,
 }: {
@@ -33,13 +73,11 @@ export function ClinicsMap({
         attributionControl: true,
       }).setView([45.5, 10.6], 6);
 
-      L.tileLayer(
-        "https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",
-        {
-          maxZoom: 18,
-          attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',
-        },
-      ).addTo(map);
+      L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
+        maxZoom: 18,
+        attribution:
+          '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',
+      }).addTo(map);
 
       const icon = L.divIcon({
         className: "",
@@ -50,7 +88,10 @@ export function ClinicsMap({
       });
 
       const markers = points.map((p) => {
-        const m = L.marker([p.lat, p.lng], { icon }).addTo(map!);
+        const m = L.marker([p.lat, p.lng], {
+          icon,
+          title: p.name + " · " + p.city,
+        }).addTo(map!);
         m.bindPopup(
           `<div style="font-family:Inter,system-ui,sans-serif;min-width:160px">
              <strong style="color:#0F4C5C">${p.name}</strong><br/>
@@ -77,7 +118,7 @@ export function ClinicsMap({
       ref={ref}
       className="h-[460px] w-full rounded-2xl border border-titanium/60"
       role="region"
-      aria-label="Mappa delle sedi"
+      aria-label="OpenStreetMap"
     />
   );
 }

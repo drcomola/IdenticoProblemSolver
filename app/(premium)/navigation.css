@@ -1,0 +1,272 @@
+.brand .brandMark {
+  width: 2.7em;
+  height: auto;
+  flex: none;
+  margin-top: -0.46em;
+}
+.brand {
+  gap: 9px;
+}
+.bar .menu {
+  order: 3;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 42px;
+  width: auto;
+  margin: 0;
+  padding: 0 12px;
+  color: #effffc;
+  font-size: 14px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.menu svg {
+  color: var(--aqua);
+}
+.menu:hover {
+  color: var(--aqua);
+}
+.siteMenu {
+  margin: auto;
+  color: white;
+  width: min(94vw, 990px);
+  background: linear-gradient(125deg, #0d3043, #091d32 74%);
+  border: 1px solid #6fb9bb66;
+  border-radius: 26px;
+  padding: 0;
+  max-height: 90svh;
+  overscroll-behavior: contain;
+  scrollbar-color: #689caa #0d253d;
+}
+.siteMenu::backdrop {
+  background: #010f20b8;
+  backdrop-filter: blur(12px);
+}
+.menuContent {
+  padding: 0 32px 32px;
+}
+.menuTop,
+.menuTop a,
+.menuChoices a {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.menuTop {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  justify-content: space-between;
+  margin: 0 -32px;
+  padding: 19px 32px;
+  background: #0a2337;
+  border-bottom: 1px solid #87bcbf3d;
+}
+.menuTop a {
+  color: var(--aqua);
+  font-weight: 600;
+}
+.menuTop button {
+  width: 38px;
+  height: 38px;
+}
+.menuColumns {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 30px;
+}
+.menuColumns h2 {
+  color: var(--aqua);
+  font-size: clamp(32px, 3vw, 44px);
+  font-family: "Instrument Serif", serif;
+  font-weight: 400;
+  font-style: italic;
+  letter-spacing: -0.02em;
+  margin: 23px 0 18px;
+}
+.menuChoices {
+  display: grid;
+  gap: 7px;
+}
+.menuColumns section:first-child .menuChoices {
+  grid-template-columns: 1fr 1fr;
+}
+.menuChoices a {
+  font-size: 14px;
+  font-weight: 580;
+  line-height: 1.26;
+  padding: 13px;
+  border: 1px solid #91c6db30;
+  border-radius: 14px;
+  background: #e1f9ff06;
+  transition: 0.18s;
+}
+.menuChoices a:hover,
+.menuChoices [aria-current] {
+  background: #71e0cb1f;
+  border-color: #94ffe4a3;
+}
+.menuChoices svg {
+  width: 19px;
+  height: 19px;
+  flex-shrink: 0;
+  color: var(--aqua);
+}
+.menuChoices svg:last-child {
+  width: 15px;
+  margin-left: auto;
+  color: #b1ccdb;
+}
+.clinicMark {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 68px;
+  height: 56px;
+  padding: 5px;
+  border-radius: 10px;
+  border: 1px solid #d5e5e9;
+  background: #fff;
+  color: var(--deepAqua);
+}
+.clinicMark img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  min-height: 0;
+  max-height: 44px;
+}
+.chapter .locations .directory article {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 12px;
+}
+.chapter .locations .directory article div {
+  min-width: 0;
+}
+.chapter .directory h3 {
+  font-size: clamp(18px, 1.35vw, 25px);
+}
+@media (max-width: 1360px) {
+  .bar .quickNav a:last-child {
+    display: none;
+  }
+  .bar .igBanner span {
+    display: none;
+  }
+  .bar .menu {
+    padding: 0 4px;
+  }
+}
+@media (max-width: 1150px) {
+  .bar .quickNav {
+    display: none;
+  }
+  .bar .igBanner {
+    margin-left: auto;
+  }
+}
+@media (max-width: 960px) {
+  .bar .menu {
+    margin: 0;
+  }
+  .bar .igBanner span {
+    display: inline;
+  }
+}
+@media (max-width: 850px) {
+  .menuColumns {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+  .menuChoices {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 700px) {
+  .menuContent {
+    padding: 0 16px 22px;
+  }
+  .menuTop {
+    margin: 0 -16px;
+    padding: 13px 16px;
+  }
+  .bar .igBanner span,
+  .bar .menu span {
+    display: none;
+  }
+  .bar .menu {
+    width: 34px;
+  }
+  .bar .menu svg {
+    width: 23px;
+    height: 23px;
+  }
+  .brand .brandMark {
+    width: 36px;
+  }
+  .brand {
+    gap: 6px;
+  }
+  .menuChoices a {
+    font-size: 13px;
+    padding: 11px 9px;
+    gap: 8px;
+  }
+  .menuChoices svg:last-child {
+    display: none;
+  }
+}
+@media (max-width: 530px), (min-width: 861px) and (max-width: 1180px) {
+  .chapter .locations .directory article {
+    grid-template-columns: auto 1fr;
+    gap: 8px 12px;
+  }
+  .chapter .locations .directory .textLink {
+    grid-column: 2;
+    padding: 4px 0;
+  }
+  .clinicMark {
+    width: 54px;
+    height: 48px;
+  }
+  .clinicMark img {
+    max-height: 36px;
+  }
+}
+@media (max-width: 425px) {
+  .bar .brand {
+    gap: 4px;
+    font-size: 14px;
+  }
+  .brand .brandMark {
+    width: 31px;
+  }
+  .bar .menu {
+    width: 29px;
+    flex: none;
+  }
+  .menuChoices a {
+    font-size: 12px;
+    gap: 6px;
+    padding: 10px 7px;
+  }
+  .menuChoices svg {
+    width: 16px;
+  }
+}
+@media (max-width: 364px) {
+  .menuColumns .menuChoices,
+  .menuColumns section:first-child .menuChoices {
+    grid-template-columns: 1fr;
+  }
+  .bar .brand {
+    font-size: 12px;
+  }
+  .bar .brand small {
+    font-size: 5.5px;
+  }
+}

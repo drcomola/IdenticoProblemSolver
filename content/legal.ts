@@ -8,7 +8,6 @@ export const PRACTITIONER = {
   city: "Milano",
   country: "Italia",
   vat: "02432560999", // P.IVA
-  fiscalCode: "CMLGRG92DC16D969G",
   email: "drcomola@gmail.com",
 } as const;
 
@@ -23,290 +22,158 @@ export type LegalDoc = {
 export const legalDocKeys = ["privacy", "cookie"] as const;
 export type LegalDocKey = (typeof legalDocKeys)[number];
 
-const UPDATED = "2026-06-17";
-const P = PRACTITIONER;
-const controllerLine = `${P.name} — ${P.address}, ${P.zip} ${P.city} (${P.country}) — P.IVA ${P.vat} — C.F. ${P.fiscalCode} — ${P.email}`;
+const updated = "2026-12-12";
+const p = PRACTITIONER;
+const controller = [
+  p.name,
+  p.address,
+  p.zip + " " + p.city,
+  p.country,
+  "P. IVA " + p.vat,
+  p.email,
+].join(" · ");
+const section = (heading: string, ...body: string[]): LegalSection => ({
+  heading,
+  body,
+});
+const doc = (
+  title: string,
+  intro: string,
+  ...sections: LegalSection[]
+): LegalDoc => ({ title, updated, intro, sections });
 
-export const legal: Record<Locale, Record<LegalDocKey, LegalDoc>> = {
+const legal: Record<Locale, Record<LegalDocKey, LegalDoc>> = {
   it: {
-    privacy: {
-      title: "Informativa sulla Privacy",
-      updated: UPDATED,
-      intro:
-        "La presente informativa descrive come vengono trattati i dati personali raccolti tramite questo sito, ai sensi del Regolamento (UE) 2016/679 (GDPR).",
-      sections: [
-        {
-          heading: "Titolare del trattamento",
-          body: [controllerLine],
-        },
-        {
-          heading: "Dati trattati",
-          body: [
-            "Dati di contatto forniti volontariamente tramite i moduli (nome e cognome, email, telefono, città, età del paziente, studio/città per i colleghi).",
-            "Eventuali informazioni sulla salute che l'utente sceglie di indicare nel campo messaggio: sono categorie particolari di dati (art. 9 GDPR) trattate esclusivamente previo consenso esplicito. Si raccomanda di non inserire dati sanitari di dettaglio nei moduli.",
-          ],
-        },
-        {
-          heading: "Finalità",
-          body: [
-            "Rispondere alle richieste di informazioni, prima visita e prenotazione.",
-            "Indirizzare la richiesta del paziente allo studio/sede selezionata.",
-            "Gestire richieste di formazione, mentorship e consulenza dei colleghi.",
-          ],
-        },
-        {
-          heading: "Base giuridica",
-          body: [
-            "Consenso dell'interessato (art. 6.1.a e, per i dati relativi alla salute, art. 9.2.a GDPR) ed esecuzione di misure precontrattuali adottate su richiesta dell'interessato.",
-          ],
-        },
-        {
-          heading: "Comunicazione dei dati",
-          body: [
-            "I dati del paziente possono essere trasmessi allo studio o alla sede selezionata al solo fine di gestire l'appuntamento. I dati non sono diffusi né ceduti a terzi per finalità commerciali.",
-          ],
-        },
-        {
-          heading: "Conservazione",
-          body: [
-            "I dati sono conservati per il tempo necessario a gestire la richiesta e ad adempiere agli obblighi di legge, dopodiché sono cancellati o anonimizzati.",
-          ],
-        },
-        {
-          heading: "Diritti dell'interessato",
-          body: [
-            "L'utente può esercitare in ogni momento i diritti di accesso, rettifica, cancellazione, limitazione, opposizione e portabilità, oltre alla revoca del consenso, scrivendo a " +
-              P.email +
-              ".",
-            "È inoltre possibile proporre reclamo al Garante per la protezione dei dati personali (www.garanteprivacy.it).",
-          ],
-        },
-        {
-          heading: "Modifiche",
-          body: [
-            "La presente informativa può essere aggiornata. La versione vigente è sempre pubblicata su questa pagina.",
-          ],
-        },
-      ],
-    },
-    cookie: {
-      title: "Cookie Policy",
-      updated: UPDATED,
-      intro:
-        "Questo sito è progettato per ridurre al minimo l'uso di cookie e tecnologie di tracciamento.",
-      sections: [
-        {
-          heading: "Cookie tecnici",
-          body: [
-            "Vengono utilizzate solo tecnologie essenziali al funzionamento del sito, ad esempio la memorizzazione locale della scelta espressa su questo banner. Non richiedono consenso.",
-          ],
-        },
-        {
-          heading: "Nessuna profilazione",
-          body: [
-            "Il sito non utilizza cookie di profilazione né strumenti pubblicitari di terze parti.",
-          ],
-        },
-        {
-          heading: "Servizi di terze parti",
-          body: [
-            "La pagina Studi mostra una mappa basata su OpenStreetMap: il caricamento delle mappe comporta una richiesta ai server OpenStreetMap, che possono registrare l'indirizzo IP per finalità tecniche.",
-            "I collegamenti a Google Maps si aprono solo dopo un click volontario dell'utente. L'eventuale attivazione di una mappa Google integrata potrebbe comportare l'uso di cookie di Google.",
-          ],
-        },
-        {
-          heading: "Gestione dei cookie",
-          body: [
-            "È possibile gestire o eliminare i cookie e i dati locali tramite le impostazioni del proprio browser.",
-          ],
-        },
-      ],
-    },
+    privacy: doc(
+      "Informativa sulla privacy",
+      "Informazioni sul trattamento dei dati personali ai sensi dell’art. 13 del Regolamento (UE) 2016/679. La presente informativa riguarda il sito e il primo contatto. Lo studio che ti prende in cura ti fornirà le informazioni sul trattamento clinico.",
+      section("Titolare e contatti", controller),
+      section(
+        "Richieste di ricontatto",
+        "Per richiedere un contatto inserisci il nome del referente, un solo recapito a scelta tra telefono ed email e, per la visita, la sede. Sono necessari per rispondere alla tua richiesta e organizzare il contatto prima di un’eventuale prestazione (art. 6, par. 1, lett. b GDPR). Il modulo è facoltativo. Se preferisci puoi telefonare allo studio. Per un minore indica soltanto i recapiti dell’adulto di riferimento.",
+        "Prima di inviare vedi il destinatario. La richiesta è trasmessa alla segreteria dello studio scelto oppure al Dr. Giorgio Comola, che gestisce il ricontatto per le sedi prive di un indirizzo dedicato e per i colleghi. Il sito non invia copie nascoste. La spunta conferma la lettura dell’informativa. Non autorizza pubblicità.",
+        "Non indicare diagnosi, dati dei pazienti, referti o fotografie nei campi, nelle email ordinarie o nei messaggi social. Per documentazione clinica concorda un canale riservato. Se il ricontatto rivela dati sulla salute, il loro utilizzo è limitato a quanto strettamente necessario all’organizzazione dell’assistenza sanitaria, da parte di soggetti tenuti alla riservatezza professionale (art. 9, par. 2, lett. h e par. 3 GDPR).",
+      ),
+      section(
+        "Navigazione e sicurezza",
+        "Netlify ospita il sito e gestisce le funzioni che ricevono le richieste. Indirizzo IP, orario, pagine richieste, codice della sede e dati del browser possono comparire nei log tecnici. Il trattamento è necessario per fornire e proteggere il sito, sulla base del legittimo interesse del titolare (art. 6, par. 1, lett. f). Senza i dati di connessione non è possibile caricare le pagine. La sede selezionata può restare nella cronologia del browser.",
+        "La mappa facoltativa viene caricata con la tua autorizzazione (art. 6, par. 1, lett. a). Puoi interrompere le richieste chiudendola. Trovi i dettagli nella pagina Cookie e servizi esterni.",
+      ),
+      section(
+        "Quiz e strumenti interattivi",
+        "La guida, i filtri e il quiz funzionano nel browser. Per personalizzare il quiz e il certificato si usano nome, cognome, risposte e risultato. L’ID Align è facoltativo per partecipare e serve per la validità del premio. Il sito non invia questi dati al server e non crea un archivio dei nuovi risultati. Il certificato è creato sul dispositivo. Download e condivisione sono a tua scelta e le copie rimangono sul dispositivo o nei servizi che scegli. Se usi un dispositivo condiviso chiudi la pagina e controlla i download. Il quiz non formula diagnosi. Non sono previste profilazione commerciale o decisioni automatizzate con effetti giuridici o analoghi.",
+      ),
+      section(
+        "Destinatari, fornitori e trasferimenti",
+        "Possono accedere ai dati il titolare, il personale autorizzato, lo studio indicato, i fornitori di hosting, Resend per la consegna delle email e i gestori delle caselle dei destinatari, nei limiti del servizio. Alcuni fornitori possono trattare dati al di fuori dello Spazio economico europeo, compresi gli Stati Uniti. Per questi trasferimenti sono richieste decisioni di adeguatezza applicabili oppure garanzie appropriate come le clausole contrattuali standard della Commissione europea ed eventuali misure supplementari. Puoi chiedere al titolare dettagli e copia delle garanzie.",
+      ),
+      section(
+        "Conservazione",
+        "Il modulo non crea un archivio nel sito. Le richieste restano nella posta per il tempo necessario al ricontatto e alla chiusura della relativa corrispondenza. Se si avvia una cura si applicano le regole della documentazione sanitaria. Eventuali obblighi di legge o esigenze di tutela di diritti possono richiedere una conservazione ulteriore limitata. I log tecnici sono conservati secondo i cicli di rotazione dei fornitori per la verifica di consegna, sicurezza e gestione degli incidenti.",
+      ),
+      section(
+        "Diritti e reclami",
+        "Scrivi a " +
+          p.email +
+          " per chiedere accesso, rettifica, cancellazione, limitazione, opposizione al trattamento per legittimo interesse e portabilità nei casi previsti. Puoi revocare il consenso in qualsiasi momento senza pregiudicare la liceità dei trattamenti precedenti. Puoi presentare reclamo al Garante per la protezione dei dati personali. Per segnalare un’immagine indica la pagina senza allegare dati clinici.",
+      ),
+    ),
+    cookie: doc(
+      "Cookie e servizi esterni",
+      "Il sito non integra strumenti pubblicitari, pixel social o analisi di profilazione. Non occorre caricare la mappa per usare l’elenco, telefonare o inviare una richiesta.",
+      section(
+        "Memoria del dispositivo",
+        "Il gioco salva la preferenza audio smileRunnerMuted quando la modifichi. Resta nel browser fino alla modifica o alla cancellazione dei dati del sito. La versione precedente del quiz poteva conservare risultati su questo dispositivo. Se presenti, puoi eliminarli dal quiz o dalle impostazioni del browser. Questo non elimina PDF o copie già condivise.",
+      ),
+      section(
+        "Mappa facoltativa",
+        "Solo se scegli di caricarla, il browser richiede le immagini a tile.openstreetmap.org. OpenStreetMap Foundation riceve indirizzo IP, dati del browser, origine del sito e zona visualizzata, senza richiedere il GPS. La scelta vale per la visualizzazione corrente. Chiudi la mappa per interrompere ulteriori richieste. I dati già trasmessi restano soggetti alle regole del fornitore.",
+      ),
+      section(
+        "Altri servizi",
+        "Font, animazioni 3D e video del sito sono serviti dal sito stesso. Aprendo link esterni, ad esempio verso Instagram, Google Maps o le piattaforme formative, contatti servizi con proprie informative.",
+      ),
+    ),
   },
-
   en: {
-    privacy: {
-      title: "Privacy Policy",
-      updated: UPDATED,
-      intro:
-        "This notice explains how personal data collected through this website is processed, under Regulation (EU) 2016/679 (GDPR).",
-      sections: [
-        { heading: "Data controller", body: [controllerLine] },
-        {
-          heading: "Data processed",
-          body: [
-            "Contact details voluntarily provided through the forms (name, email, phone, city, patient age, practice/city for colleagues).",
-            "Any health information you choose to add in the message field is a special category of data (Art. 9 GDPR), processed only with explicit consent. Please avoid entering detailed clinical data in the forms.",
-          ],
-        },
-        {
-          heading: "Purposes",
-          body: [
-            "To answer requests for information, first consultations and bookings.",
-            "To route a patient's request to the selected clinic/location.",
-            "To handle colleagues' education, mentorship and consulting requests.",
-          ],
-        },
-        {
-          heading: "Legal basis",
-          body: [
-            "Consent of the data subject (Art. 6.1.a and, for health data, Art. 9.2.a GDPR) and pre-contractual measures taken at the data subject's request.",
-          ],
-        },
-        {
-          heading: "Disclosure of data",
-          body: [
-            "Patient data may be transmitted to the selected clinic or location solely to manage the appointment. Data is not disclosed or sold to third parties for commercial purposes.",
-          ],
-        },
-        {
-          heading: "Retention",
-          body: [
-            "Data is kept for as long as necessary to handle the request and to comply with legal obligations, then deleted or anonymised.",
-          ],
-        },
-        {
-          heading: "Your rights",
-          body: [
-            "You may exercise the rights of access, rectification, erasure, restriction, objection and portability, and withdraw consent at any time, by writing to " +
-              P.email +
-              ".",
-            "You may also lodge a complaint with the Italian Data Protection Authority (www.garanteprivacy.it).",
-          ],
-        },
-        {
-          heading: "Changes",
-          body: [
-            "This notice may be updated. The current version is always published on this page.",
-          ],
-        },
-      ],
-    },
-    cookie: {
-      title: "Cookie Policy",
-      updated: UPDATED,
-      intro:
-        "This website is designed to minimise the use of cookies and tracking technologies.",
-      sections: [
-        {
-          heading: "Technical cookies",
-          body: [
-            "Only technologies essential to the operation of the site are used, e.g. storing locally the choice made on this banner. They do not require consent.",
-          ],
-        },
-        {
-          heading: "No profiling",
-          body: ["The site uses no profiling cookies or third-party advertising tools."],
-        },
-        {
-          heading: "Third-party services",
-          body: [
-            "The Clinics page shows a map based on OpenStreetMap: loading the map sends a request to OpenStreetMap servers, which may log the IP address for technical purposes.",
-            "Links to Google Maps open only after a deliberate click. Activating an embedded Google map may involve Google cookies.",
-          ],
-        },
-        {
-          heading: "Managing cookies",
-          body: [
-            "You can manage or delete cookies and local data through your browser settings.",
-          ],
-        },
-      ],
-    },
+    privacy: doc(
+      "Privacy notice",
+      "How this site handles your data under Article 13 GDPR. Your practice provides separate information on clinical care.",
+      section("Controller", controller),
+      section(
+        "Contact requests",
+        "The form requires a contact name, one phone number or email address and, for appointments, a practice. You can call instead. Use adult contact details for children. The recipient shown before submission is the selected practice or Dr Giorgio Comola for professional enquiries and practices without a dedicated address. The purpose is to respond and arrange your requested service (Art. 6(1)(b)). The checkbox acknowledges this notice. No marketing.",
+        "Do not submit patient details or medical information. Where the request itself reveals health information, use is limited to necessary healthcare arrangements under professional secrecy (Art. 9(2)(h) and 9(3)).",
+      ),
+      section(
+        "Hosting and transfers",
+        "Authorised staff, Netlify for hosting, Resend for delivery and mailbox providers process the data needed for their tasks. IP, time, browser data, path and practice code are needed for access and security (legitimate interests, Art. 6(1)(f)). The code may stay in browser history. Transfers outside the EEA including to the US require an applicable adequacy decision or safeguards such as EU standard contractual clauses and supplementary measures where needed. Ask the controller for a copy.",
+      ),
+      section(
+        "Retention and optional features",
+        "The site creates no contact database. Messages are kept to complete follow-up and related correspondence, subject to statutory duties and legal claims. Technical logs rotate according to provider cycles for delivery, security and incident handling. The optional map loads with your consent (Art. 6(1)(a)). Close it to stop new requests.",
+        "Search and quizzes run in your browser. The certificate uses your name, score and optional Align ID, required for the prize. New results are not archived by the site. Downloaded or shared copies remain with you and your chosen services. No profiling or automated decisions with significant effects.",
+      ),
+      section(
+        "Your rights",
+        "Email " +
+          p.email +
+          " to request access, correction, erasure, restriction, portability or objection where applicable, or a copy of safeguards. You can withdraw consent without affecting prior lawful processing and complain to the Italian Data Protection Authority, www.garanteprivacy.it.",
+      ),
+    ),
+    cookie: doc(
+      "Cookies and external services",
+      "No advertising or profiling trackers are integrated.",
+      section(
+        "Local storage",
+        "The game stores smileRunnerMuted until changed or cleared. Earlier quiz records can be removed from the quiz or browser settings. This does not delete downloaded files.",
+      ),
+      section(
+        "Optional maps and links",
+        "Only after you choose to load the map does OpenStreetMap Foundation receive your IP, browser information, site origin and viewed area. Close the map to stop new requests. Your choice is not saved. You can use the list without the map. See osmfoundation.org/wiki/Privacy_Policy. External links such as Instagram and Google Maps lead to services with their own policies.",
+      ),
+    ),
   },
-
   es: {
-    privacy: {
-      title: "Política de Privacidad",
-      updated: UPDATED,
-      intro:
-        "Esta política explica cómo se tratan los datos personales recogidos a través de este sitio, conforme al Reglamento (UE) 2016/679 (RGPD).",
-      sections: [
-        { heading: "Responsable del tratamiento", body: [controllerLine] },
-        {
-          heading: "Datos tratados",
-          body: [
-            "Datos de contacto facilitados voluntariamente mediante los formularios (nombre, email, teléfono, ciudad, edad del paciente, clínica/ciudad para colegas).",
-            "Cualquier información de salud que decidas indicar en el campo del mensaje es una categoría especial de datos (art. 9 RGPD), tratada solo con consentimiento explícito. Se recomienda no introducir datos clínicos detallados en los formularios.",
-          ],
-        },
-        {
-          heading: "Finalidades",
-          body: [
-            "Responder a solicitudes de información, primera visita y reserva.",
-            "Dirigir la solicitud del paciente a la clínica/sede seleccionada.",
-            "Gestionar solicitudes de formación, mentoría y consultoría de los colegas.",
-          ],
-        },
-        {
-          heading: "Base jurídica",
-          body: [
-            "Consentimiento del interesado (art. 6.1.a y, para datos de salud, art. 9.2.a RGPD) y medidas precontractuales adoptadas a petición del interesado.",
-          ],
-        },
-        {
-          heading: "Comunicación de los datos",
-          body: [
-            "Los datos del paciente pueden transmitirse a la clínica o sede seleccionada con el único fin de gestionar la cita. Los datos no se difunden ni se ceden a terceros con fines comerciales.",
-          ],
-        },
-        {
-          heading: "Conservación",
-          body: [
-            "Los datos se conservan el tiempo necesario para gestionar la solicitud y cumplir las obligaciones legales, tras lo cual se eliminan o anonimizan.",
-          ],
-        },
-        {
-          heading: "Derechos del interesado",
-          body: [
-            "Puedes ejercer los derechos de acceso, rectificación, supresión, limitación, oposición y portabilidad, y retirar el consentimiento en cualquier momento, escribiendo a " +
-              P.email +
-              ".",
-            "También puedes presentar una reclamación ante la autoridad italiana de protección de datos (www.garanteprivacy.it).",
-          ],
-        },
-        {
-          heading: "Cambios",
-          body: [
-            "Esta política puede actualizarse. La versión vigente se publica siempre en esta página.",
-          ],
-        },
-      ],
-    },
-    cookie: {
-      title: "Política de Cookies",
-      updated: UPDATED,
-      intro:
-        "Este sitio está diseñado para minimizar el uso de cookies y tecnologías de seguimiento.",
-      sections: [
-        {
-          heading: "Cookies técnicas",
-          body: [
-            "Solo se utilizan tecnologías esenciales para el funcionamiento del sitio, p. ej. guardar localmente la elección realizada en este banner. No requieren consentimiento.",
-          ],
-        },
-        {
-          heading: "Sin perfilado",
-          body: ["El sitio no utiliza cookies de perfilado ni herramientas publicitarias de terceros."],
-        },
-        {
-          heading: "Servicios de terceros",
-          body: [
-            "La página de Clínicas muestra un mapa basado en OpenStreetMap: cargar el mapa envía una solicitud a los servidores de OpenStreetMap, que pueden registrar la dirección IP con fines técnicos.",
-            "Los enlaces a Google Maps se abren solo tras un clic voluntario. Activar un mapa de Google integrado puede implicar cookies de Google.",
-          ],
-        },
-        {
-          heading: "Gestión de cookies",
-          body: [
-            "Puedes gestionar o eliminar las cookies y los datos locales desde la configuración de tu navegador.",
-          ],
-        },
-      ],
-    },
+    privacy: doc(
+      "Información de privacidad",
+      "Tratamiento de datos del sitio según el art. 13 del RGPD. La clínica informa por separado sobre la atención sanitaria.",
+      section("Responsable", controller),
+      section(
+        "Solicitudes de contacto",
+        "Se pide el nombre de contacto, teléfono o correo electrónico y, para citas, la clínica. También puedes llamar. Para menores indica los datos del adulto responsable. Recibe la solicitud la clínica indicada o el Dr. Giorgio Comola para consultas profesionales y clínicas sin buzón dedicado. Se usa para responder y organizar la prestación solicitada (art. 6.1.b). La casilla acredita la lectura. No se usa para publicidad.",
+        "No envíes datos de pacientes ni información médica. Si la propia solicitud revela datos de salud, solo se utilizarán en lo necesario para organizar la asistencia bajo secreto profesional (arts. 9.2.h y 9.3).",
+      ),
+      section(
+        "Proveedores y transferencias",
+        "El personal autorizado, Netlify para alojamiento, Resend para entrega y los proveedores de correo tratan los datos necesarios. IP, hora, navegador, ruta y código de clínica permiten el acceso y la seguridad (interés legítimo, art. 6.1.f). El código puede quedar en el historial. Las transferencias fuera del EEE, incluso a EE. UU., requieren una decisión de adecuación aplicable o garantías como cláusulas contractuales tipo de la UE y medidas complementarias cuando proceda. Puedes pedir una copia.",
+      ),
+      section(
+        "Conservación y opciones",
+        "El sitio no crea una base de datos de solicitudes. Los mensajes se conservan hasta cerrar la comunicación, salvo obligaciones legales y reclamaciones. Los registros técnicos siguen los ciclos de los proveedores para entrega, seguridad e incidentes. El mapa se carga con tu consentimiento (art. 6.1.a). Ciérralo para detener las conexiones.",
+        "El buscador y el cuestionario funcionan en el navegador. El certificado utiliza nombre, puntuación e ID Align opcional, necesario para el premio. No se archivan nuevos resultados. Las copias descargadas o compartidas quedan en tu dispositivo o los servicios elegidos. No hay elaboración de perfiles ni decisiones automatizadas con efectos significativos.",
+      ),
+      section(
+        "Derechos",
+        "Escribe a " +
+          p.email +
+          " para solicitar acceso, rectificación, supresión, limitación, oposición o portabilidad cuando proceda. Puedes retirar tu consentimiento sin afectar a la licitud del tratamiento anterior y reclamar ante la autoridad italiana, www.garanteprivacy.it.",
+      ),
+    ),
+    cookie: doc(
+      "Cookies y servicios externos",
+      "No se integran rastreadores publicitarios ni de perfiles.",
+      section(
+        "Almacenamiento local",
+        "El juego guarda smileRunnerMuted hasta cambiar o borrar la preferencia. Puedes eliminar resultados anteriores desde el cuestionario o el navegador. Los archivos descargados se conservan.",
+      ),
+      section(
+        "Mapas y enlaces",
+        "Solo al activar el mapa OpenStreetMap Foundation recibe la IP, datos del navegador, origen y zona consultada. Ciérralo para detener nuevas conexiones. No se guarda la elección. La lista funciona sin mapa. Consulta osmfoundation.org/wiki/Privacy_Policy. Instagram y Google Maps tienen sus propias políticas.",
+      ),
+    ),
   },
 };
-
-export function getLegalDoc(locale: Locale, doc: LegalDocKey): LegalDoc {
-  return legal[locale][doc];
+export function getLegalDoc(locale: Locale, key: LegalDocKey) {
+  return legal[locale][key];
 }

@@ -122,7 +122,7 @@ export const phase1Sections: Record<Audience, SectionKey[]> = {
 /* ------------------------------------------------------------------ */
 
 export function localeHomePath(locale: Locale): string {
-  return `/${locale}`;
+  return locale==="it" ? "/" : "/"+locale;
 }
 
 export function audiencePath(locale: Locale, audience: Audience): string {

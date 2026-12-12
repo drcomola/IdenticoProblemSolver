@@ -1,3 +1,4 @@
+import "../globals.css";
 import { notFound } from "next/navigation";
 import { display, sans } from "../fonts";
 import { locales, isLocale, localeHtmlLang, type Locale } from "@/lib/i18n";
@@ -5,7 +6,7 @@ import { getDictionary } from "@/content";
 import { personJsonLd } from "@/lib/seo";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
-import { CookieBanner } from "@/components/layout/CookieBanner";
+
 import { JsonLd } from "@/components/ui/JsonLd";
 
 /** Pre-render one document per locale. */
@@ -44,14 +45,6 @@ export default async function LocaleLayout({
           {children}
         </main>
         <Footer locale={locale} />
-
-        <CookieBanner
-          message={dict.cookie.message}
-          accept={dict.cookie.accept}
-          essential={dict.cookie.essential}
-          moreLabel={dict.cookie.more}
-          moreHref={`/${locale}/legal/cookie`}
-        />
 
         {/* Site-wide Person structured data */}
         <JsonLd data={personJsonLd()} />

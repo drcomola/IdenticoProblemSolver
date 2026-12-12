@@ -61,7 +61,7 @@ export const patientsSectionsEn: AudienceSections = {
           "Smart Aligner Service Mentor for Spain, Italy and Poland since 2024.",
           "2000+ patients treated with the Invisalign system.",
           "1000+ Treatment Planning Services completed.",
-          "Clinical collaboration across 18 clinics in Northern Italy.",
+          "Clinical collaboration across 15 clinics in Northern Italy.",
           "SIDO member.",
         ],
         columns: 3,
@@ -454,36 +454,14 @@ export const patientsSectionsEn: AudienceSections = {
     seo: {
       title: "Book an orthodontic assessment | Dr. Giorgio Comola",
       description:
-        "Tell us what you want to improve. We will direct you to the most suitable clinic for your first consultation.",
+        "Choose a practice and leave a name and one contact method.",
     },
     h1: "Book an orthodontic assessment.",
     subtitle:
-      "Tell us what you want to improve. We will direct you to the most suitable clinic.",
+      "Choose a practice and leave a name and one contact method.",
     blocks: [
       {
         type: "form",
-        microcopy:
-          "Complete the form. The clinic team will contact you to define location, availability and useful documentation.",
-        submitLabel: "Send consultation request",
-        fields: [
-          { name: "name", label: "Name and surname", required: true },
-          { name: "phone", label: "Phone", type: "tel", required: true },
-          { name: "email", label: "Email", type: "email", required: true },
-          { name: "city", label: "Preferred city" },
-          { name: "age", label: "Patient age" },
-          {
-            name: "scans",
-            label: "Do you already have X-rays or scans?",
-            type: "select",
-            options: ["Yes", "No"],
-          },
-          {
-            name: "reason",
-            label: "Reason for request",
-            type: "textarea",
-            required: true,
-          },
-        ],
       },
     ],
     primaryCta: p("faq", "Read the FAQ"),
@@ -549,7 +527,7 @@ export const colleaguesSectionsEn: AudienceSections = {
         items: [
           "2000+ patients treated with the Invisalign system.",
           "1000+ Treatment Planning Services completed.",
-          "Collaboration across 18 clinics in Northern Italy.",
+          "Collaboration across 15 clinics in Northern Italy.",
           "SIDO member.",
           "Personal connection to Invisalign since childhood, through his father's early adoption of the system in Italy.",
           "Cross-disciplinary interest in technology, communication, programming and clinical planning.",
@@ -785,33 +763,6 @@ export const colleaguesSectionsEn: AudienceSections = {
       },
       {
         type: "form",
-        microcopy:
-          "Send the essential case information. The goal is a clear strategy, not an endless list of modifications.",
-        submitLabel: "Request consulting",
-        fields: [
-          { name: "name", label: "Name and surname", required: true },
-          { name: "email", label: "Email", type: "email", required: true },
-          { name: "phone", label: "Phone (optional)", type: "tel" },
-          { name: "studio", label: "Practice / city" },
-          {
-            name: "requestType",
-            label: "Request type",
-            type: "select",
-            required: true,
-            options: [
-              "Private course",
-              "Mentorship",
-              "ClinCheck consulting",
-              "SAS courses",
-            ],
-          },
-          {
-            name: "message",
-            label: "Message",
-            type: "textarea",
-            required: true,
-          },
-        ],
       },
     ],
     primaryCta: c("education", "Discover education"),

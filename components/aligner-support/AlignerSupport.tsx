@@ -54,13 +54,13 @@ const ui = {
     title: "Supporto Allineatori",
     subtitle: "Risposte rapide ai dubbi più comuni durante il trattamento con allineatori.",
     disclaimer:
-      "Questa guida non sostituisce una visita clinica. Ti aiuta a capire cosa fare nei casi più frequenti.",
+      "Questa guida non sostituisce una visita clinica. Le risposte sono predefinite. La ricerca avviene nel browser. Usa parole chiave senza dati personali. Per urgenze non attendere una risposta dal sito.",
     modes: {
-      search: ["Descrivo il mio problema", "Scrivi cosa sta succedendo e trova l'indicazione più vicina."],
+      search: ["Cerca nella guida", "Trova le domande frequenti per parola chiave."],
       guide: ["Aiutami a identificarlo", "Scegli il tipo di problema per restringere rapidamente le risposte."],
       browse: ["Sfoglio dubbi e perplessità", "Consulta tutte le domande frequenti divise per argomento."],
     },
-    searchLabel: "Descrivi il problema",
+    searchLabel: "Cerca per parola chiave",
     placeholder: "Es. ho perso una mascherina, sento dolore…",
     initialResults: "Domande frequenti",
     results: "Risultati",
@@ -84,7 +84,7 @@ const ui = {
     title: "Aligner Support",
     subtitle: "Quick answers to the most common questions during clear aligner treatment.",
     disclaimer:
-      "This guide does not replace a clinical appointment. It helps you understand what to do in common situations.",
+      "This guide does not replace a clinical appointment. Search is processed in this browser. Use keywords without personal details.",
     modes: {
       search: ["Describe my problem", "Describe what is happening and find the closest prepared guidance."],
       guide: ["Help me identify it", "Choose the type of issue to quickly narrow down the answers."],
@@ -114,7 +114,7 @@ const ui = {
     title: "Soporte Alineadores",
     subtitle: "Respuestas rápidas a las dudas más comunes durante el tratamiento con alineadores.",
     disclaimer:
-      "Esta guía no sustituye una visita clínica. Te ayuda a entender qué hacer en los casos más frecuentes.",
+      "Esta guía no sustituye una visita clínica. La búsqueda se realiza en este navegador. Usa palabras clave sin datos personales.",
     modes: {
       search: ["Describo mi problema", "Escribe qué está ocurriendo y encuentra la indicación más cercana."],
       guide: ["Ayúdame a identificarlo", "Elige el tipo de problema para acotar rápidamente las respuestas."],
@@ -311,7 +311,7 @@ export function AlignerSupport({ locale }: { locale: Locale }) {
   const chooseRelated = (item: TroubleshootingItem) => {
     setFocused(item);
     window.requestAnimationFrame(() => {
-      resultsRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
+      resultsRef.current?.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth", block: "start" });
     });
   };
 
@@ -329,6 +329,7 @@ export function AlignerSupport({ locale }: { locale: Locale }) {
 
   return (
     <>
+      {locale==="it" ? <p className="notice">{t.disclaimer}</p> : (
       <section className="relative overflow-hidden bg-gradient-to-b from-white to-canvas">
         <div className="pointer-events-none absolute -right-40 -top-40 h-96 w-96 rounded-full border border-aqua/20 shadow-[0_0_0_55px_rgba(79,179,191,0.035),0_0_0_110px_rgba(15,76,92,0.025)]" />
         <Container className="relative py-20 sm:py-24">
@@ -337,11 +338,13 @@ export function AlignerSupport({ locale }: { locale: Locale }) {
             {t.title}
           </h1>
           <p className="mt-5 max-w-2xl text-lg leading-relaxed text-ink/75 sm:text-xl">{t.subtitle}</p>
-          <p className="mt-7 max-w-3xl border-l-2 border-aqua bg-white/70 px-5 py-4 text-sm leading-relaxed text-ink/60">
+          <p className="mt-7 max-w-3xl border-l-2 border-aqua bg-white/70 px-5 py-4 text-sm leading-relaxed text-ink/80">
             {t.disclaimer}
           </p>
         </Container>
       </section>
+
+      )}
 
       <section className="bg-canvas">
         <Container className="pb-20">
@@ -380,7 +383,7 @@ export function AlignerSupport({ locale }: { locale: Locale }) {
                 <div className="mt-3 flex items-center gap-3 rounded-xl border border-titanium/70 bg-white px-4 focus-within:border-aqua">
                   <SupportIcon name="search" className="h-6 w-6 shrink-0 text-teal" />
                   <input
-                    id="aligner-support-search"
+                    id="aligner-support-search" autoComplete="off" spellCheck={false}
                     type="search"
                     value={query}
                     onChange={(event) => {

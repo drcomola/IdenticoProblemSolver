@@ -1,0 +1,139 @@
+.skipMain {
+  position: fixed;
+  left: 1rem;
+  top: 1rem;
+  z-index: 10000;
+  transform: translateY(-200%);
+  color: white;
+  background: #075953;
+  padding: 0.8rem 1rem;
+  border-radius: 12px;
+}
+.skipMain:focus {
+  transform: none;
+}
+html
+  body
+  :where(
+    a,
+    button,
+    summary,
+    input,
+    select,
+    textarea,
+    [tabindex]
+  ):focus-visible {
+  outline: 3px solid #085694 !important;
+  outline-offset: 3px;
+  box-shadow:
+    0 0 0 4px white,
+    0 0 0 7px #085694 !important;
+  scroll-margin-block: 110px 95px;
+}
+html body main[tabindex="-1"]:focus {
+  outline: none;
+}
+html body .bookHere > summary {
+  cursor: pointer;
+  min-height: 46px;
+  list-style: none;
+}
+html body .bookHere > summary::-webkit-details-marker {
+  display: none;
+}
+html body .bookHere > summary:after {
+  content: "＋";
+  margin-left: 0.5rem;
+}
+html body .bookHere[open] > summary:after {
+  content: "−";
+}
+html body .bookHere[open] {
+  margin-bottom: 0.5rem;
+}
+html body .legalNav a,
+html body .legalLinks a {
+  display: inline-flex;
+  min-height: 24px;
+  align-items: center;
+}
+html body .spotActions button,
+html body .motionButtons button {
+  min-width: 28px;
+  min-height: 28px;
+}
+html body .spotActions button:focus-visible,
+html body .places button:focus-visible,
+html body .caseStrip button:focus-visible {
+  outline-offset: -4px;
+  box-shadow: inset 0 0 0 5px white !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  html,
+  body,
+  body * {
+    scroll-behavior: auto !important;
+  }
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0s !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    animation-delay: 0s !important;
+  }
+}
+@media (forced-colors: active) {
+  button,
+  summary,
+  a.button,
+  input,
+  select {
+    border: 1px solid ButtonText !important;
+  }
+  :focus-visible {
+    outline: 3px solid Highlight !important;
+  }
+}
+
+.videoText {
+  background: #f4faf9;
+  color: #102e40;
+  padding: 12px 20px;
+  line-height: 1.55;
+  border-radius: 12px;
+  margin: 12px auto;
+  text-align: left;
+}
+.videoText summary {
+  cursor: pointer;
+  padding-block: 8px;
+  font-size: 1rem;
+  font-weight: 700;
+  text-decoration: underline;
+}
+.reader .videoText p {
+  color: #102e40;
+  margin: 12px 0;
+  font-size: 1rem;
+  line-height: 1.6;
+}
+
+html body .legalLinks:not(.homeLegal) a {
+  min-height: 32px;
+}
+html body .resources button:disabled {
+  opacity: 1;
+  color: #40505f;
+  background: #dfe7ea;
+}
+html body .resources input {
+  border: 1px solid #637884;
+}
+html body .callback fieldset p {
+  margin-block: 0;
+  line-height: 1.55;
+}
+html body .callback label {
+  margin-block: 14px;
+}

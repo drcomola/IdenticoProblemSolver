@@ -197,6 +197,7 @@ export function generateStaticParams({
   params: { locale: string; audience: string };
 }) {
   const { locale, audience: audienceSlug } = params;
+  if (locale === "it") return []; // Italian sections use the 3D layout.
   if (!isLocale(locale)) return [];
   const audience = audienceFromSlug(locale, audienceSlug);
   if (!audience) return [];

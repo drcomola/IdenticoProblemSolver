@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 
 type OptionKey = "A" | "B" | "C" | "D";
 
@@ -602,16 +602,11 @@ async function createPdf(report: Report) {
   return jpegBytesToPdf(jpegBytes);
 }
 
-function saveReport(report: Report) {
-  try {
-    const previous = JSON.parse(localStorage.getItem(STORAGE_KEY) ?? "[]") as Report[];
-    localStorage.setItem(STORAGE_KEY, JSON.stringify([report, ...previous].slice(0, 50)));
-  } catch {
-    // Local persistence is optional: the certificate remains downloadable.
-  }
-}
-
 export function PatientExpertProgram() {
+  const [hasArchive,setHasArchive]=useState(false);
+  useEffect(()=>{
+    try{setHasArchive(!!localStorage.getItem(STORAGE_KEY))}catch{}
+  },[]);
   const [started, setStarted] = useState(false);
   const [patient, setPatient] = useState<PatientData>({
     firstName: "",
@@ -625,6 +620,9 @@ export function PatientExpertProgram() {
   const [showAlignConfirm, setShowAlignConfirm] = useState(false);
   const [message, setMessage] = useState("");
 
+  useEffect(()=>{
+    if(started) document.getElementById("quizStep")?.focus();
+  },[questionIndex,started,report,showAlignConfirm]);
   const current = questions[questionIndex];
   const selected = answers[questionIndex];
   const progress = report ? 100 : Math.round((questionIndex / questions.length) * 100);
@@ -676,7 +674,7 @@ export function PatientExpertProgram() {
         }))
         .filter((item, index) => item.selected !== questions[index].correct),
     };
-    saveReport(nextReport);
+
     setReport(nextReport);
     setShowAlignConfirm(false);
   }
@@ -707,7 +705,7 @@ export function PatientExpertProgram() {
   async function downloadPdf(nextReport = report) {
     if (!nextReport) return null;
     const blob = await createPdf(nextReport);
-    const fileName = `patient-expert-certificate-${nextReport.lastName || "paziente"}.pdf`;
+    const fileName = "certificato.pdf";
     const url = URL.createObjectURL(blob);
     const link = document.createElement("a");
     link.href = url;
@@ -744,19 +742,27 @@ export function PatientExpertProgram() {
           <p className="text-xs font-semibold uppercase tracking-[0.22em] text-teal">
             25 domande / soglia 80%
           </p>
-          <h2 className="mt-3 text-2xl font-semibold text-teal-deep sm:text-3xl">
+          <h2 id="quizStep" tabIndex={-1} className="mt-3 text-2xl font-semibold text-teal-deep sm:text-3xl">
             Completa i tuoi dati
           </h2>
           <p className="mt-3 text-sm leading-relaxed text-ink/[0.72]">
-            Nome e cognome sono obbligatori. L&apos;ID paziente Align e opzionale per
+            Nome e cognome sono obbligatori. L&apos;ID paziente Align è opzionale per
             provare il quiz, ma necessario per rendere il certificato valido per
             il ritiro dello Smile Kit Extra.
           </p>
+          <p className="mt-3 text-sm text-teal-deep">
+            Il certificato viene creato su questo dispositivo. Se lo scarichi o lo condividi, può contenere nome, punteggio e ID Align. Utilizza un dispositivo personale. Per i minori è richiesta la presenza di un adulto responsabile. <a href="/it/legal/privacy" className="underline" target="_blank" rel="noreferrer">Informativa privacy</a>
+          </p>
+          {hasArchive && <button type="button" className="mt-3 underline text-teal-deep" onClick={()=>{
+            if(window.confirm("Eliminare i risultati delle versioni precedenti del quiz salvati in questo browser? I PDF scaricati non verranno rimossi.")){
+              try{localStorage.removeItem(STORAGE_KEY);setHasArchive(false)}catch{window.alert("Controlla le impostazioni del browser.")}
+            }
+          }}>Cancella i risultati delle versioni precedenti da questo browser</button>}
         </div>
         <div className="grid gap-4 sm:grid-cols-2">
           <label className="grid gap-2 text-sm font-semibold text-teal-deep">
             Nome
-            <input
+            <input autoComplete="off"
               required
               value={patient.firstName}
               onChange={(event) =>
@@ -767,7 +773,7 @@ export function PatientExpertProgram() {
           </label>
           <label className="grid gap-2 text-sm font-semibold text-teal-deep">
             Cognome
-            <input
+            <input autoComplete="off"
               required
               value={patient.lastName}
               onChange={(event) =>
@@ -777,8 +783,8 @@ export function PatientExpertProgram() {
             />
           </label>
           <label className="grid gap-2 text-sm font-semibold text-teal-deep sm:col-span-2">
-            ID paziente Align <span className="font-normal text-ink/55">opzionale</span>
-            <input
+            ID paziente Align <span className="font-normal text-ink/75">opzionale</span>
+            <input autoComplete="off"
               value={patient.alignId}
               onChange={(event) =>
                 setPatient((value) => ({ ...value, alignId: event.target.value }))
@@ -805,7 +811,7 @@ export function PatientExpertProgram() {
         <p className="text-xs font-semibold uppercase tracking-[0.22em] text-aqua">
           ID Align mancante
         </p>
-        <h2 className="mt-3 text-2xl font-semibold">
+        <h2 id="quizStep" tabIndex={-1} className="mt-3 text-2xl font-semibold">
           Prima del PDF finale, vuoi inserire l&apos;ID paziente Align?
         </h2>
         <p className="mt-3 text-sm leading-relaxed text-canvas/[0.72]">
@@ -814,7 +820,7 @@ export function PatientExpertProgram() {
         </p>
         <label className="mt-6 grid gap-2 text-sm font-semibold text-canvas">
           ID paziente Align
-          <input
+          <input autoComplete="off"
             value={patient.alignId}
             onChange={(event) =>
               setPatient((value) => ({ ...value, alignId: event.target.value }))
@@ -851,7 +857,7 @@ export function PatientExpertProgram() {
             <p className="text-xs font-semibold uppercase tracking-[0.22em] text-teal">
               Risultato finale
             </p>
-            <h2 className="mt-3 text-3xl font-semibold text-teal-deep">
+            <h2 id="quizStep" tabIndex={-1} className="mt-3 text-3xl font-semibold text-teal-deep">
               {report.passed ? "Quiz superato" : "Quiz non superato"}
             </h2>
             <p className="mt-3 text-sm leading-relaxed text-ink/[0.72]">
@@ -938,7 +944,7 @@ export function PatientExpertProgram() {
         </div>
       </div>
 
-      <h2 className="text-2xl font-semibold leading-tight text-teal-deep">
+      <h2 id="quizStep" tabIndex={-1} className="text-2xl font-semibold leading-tight text-teal-deep">
         {current.prompt}
       </h2>
       <div className="mt-6 grid gap-3">
@@ -950,7 +956,7 @@ export function PatientExpertProgram() {
             <button
               key={key}
               type="button"
-              onClick={() => chooseAnswer(key)}
+              aria-pressed={active} aria-disabled={showFeedback} onClick={() => chooseAnswer(key)}
               className={[
                 "flex min-h-16 items-start gap-3 rounded-lg border px-4 py-3 text-left text-sm font-semibold transition focus:outline-none focus:ring-2 focus:ring-aqua/40",
                 isCorrect
@@ -965,14 +971,14 @@ export function PatientExpertProgram() {
               <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-teal-deep text-xs text-canvas">
                 {key}
               </span>
-              <span>{current.options[key]}</span>
+              <span>{current.options[key]}{isCorrect && <b> ✓ Risposta corretta</b>}{isWrong && <b> × Risposta errata</b>}</span>
             </button>
           );
         })}
       </div>
 
       {showFeedback ? (
-        <div className="mt-5 rounded-lg border border-titanium/60 bg-aqua-wash p-4 text-sm leading-relaxed text-ink/75">
+        <div role="status" className="mt-5 rounded-lg border border-titanium/60 bg-aqua-wash p-4 text-sm leading-relaxed text-ink/75">
           <strong className="text-teal-deep">
             {selected === current.correct ? "Risposta corretta." : "Da correggere."}
           </strong>{" "}

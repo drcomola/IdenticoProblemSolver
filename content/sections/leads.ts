@@ -26,7 +26,7 @@ const it: LeadMap = {
     clinics:
       "Il Dr. Comola collabora con studi selezionati in diverse città italiane. Scegli la sede più comoda: trovi indirizzo, contatti e mappa di ciascuno studio, e la prenotazione viene gestita direttamente dalla segreteria della sede scelta.",
     faq: "Le domande più frequenti prima di iniziare un trattamento ortodontico, con risposte brevi e dirette. Per i dubbi specifici sul tuo caso, la risposta corretta arriva solo da una visita.",
-    book: "Raccontaci cosa vuoi migliorare e indica la sede più comoda: ti ricontatterà la segreteria dello studio per definire appuntamento, disponibilità e documentazione utile. Puoi anche scrivere o telefonare direttamente alla sede.",
+    book: "Puoi chiedere di essere ricontattato o chiamare direttamente la sede.",
   },
   colleagues: {
     about:
@@ -63,7 +63,7 @@ const en: LeadMap = {
     clinics:
       "Dr. Comola collaborates with selected clinics in several Italian cities. Choose the most convenient location: you will find the address, contacts and map for each clinic, and the appointment is handled directly by the chosen clinic's front desk.",
     faq: "The most frequent questions before starting orthodontic treatment, with short, direct answers. For doubts specific to your case, the correct answer can only come from a consultation.",
-    book: "Tell us what you want to improve and pick the most convenient location: the clinic's front desk will contact you to arrange the appointment, availability and useful documentation. You can also write or call the clinic directly.",
+    book: "You can request a call or email, or phone the practice directly.",
   },
   colleagues: {
     about:
@@ -100,7 +100,7 @@ const es: LeadMap = {
     clinics:
       "El Dr. Comola colabora con clínicas seleccionadas en varias ciudades italianas. Elige la sede más cómoda: encontrarás la dirección, los contactos y el mapa de cada clínica, y la cita la gestiona directamente la secretaría de la sede elegida.",
     faq: "Las preguntas más frecuentes antes de empezar un tratamiento ortodóncico, con respuestas breves y directas. Para las dudas específicas de tu caso, la respuesta correcta solo llega con una visita.",
-    book: "Cuéntanos qué quieres mejorar e indica la sede más cómoda: la secretaría de la clínica te contactará para concretar cita, disponibilidad y documentación útil. También puedes escribir o llamar directamente a la sede.",
+    book: "Puedes solicitar que te contacten o llamar a la clínica directamente.",
   },
   colleagues: {
     about:

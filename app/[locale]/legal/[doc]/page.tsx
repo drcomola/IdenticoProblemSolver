@@ -8,7 +8,7 @@ import { Container } from "@/components/ui/Container";
 import { HeroSection } from "@/components/sections/HeroSection";
 
 export function generateStaticParams() {
-  return locales.flatMap((locale) =>
+  return locales.filter(l => l !== "it").flatMap((locale) =>
     legalDocKeys.map((doc) => ({ locale, doc })),
   );
 }

@@ -1,0 +1,83 @@
+.callback {
+  max-width: 38rem;
+  margin: 1rem auto 0;
+  color: #102e40;
+  background: #f4faf9;
+  border-radius: 16px;
+  text-align: left;
+  padding: clamp(14px, 3vw, 26px);
+  font:
+    500 1rem/1.5 "Manrope Variable",
+    Arial,
+    sans-serif;
+}
+.callback fieldset {
+  min-width: 0;
+  border: 0;
+  margin: 0;
+  padding: 0;
+}
+.callback legend {
+  font-weight: 750;
+  font-size: 1.13rem;
+  line-height: 1.4;
+  margin-bottom: 0.6em;
+}
+.callback label {
+  display: block;
+  font-weight: 650;
+  margin: 14px 0;
+}
+.callback :is(input:not([type="checkbox"], [hidden]), select) {
+  width: 100%;
+  display: block;
+  color: #102e40;
+  background: white;
+  border: 1px solid #587988;
+  border-radius: 9px;
+  padding: 10px;
+  font-size: 1rem;
+  min-height: 46px;
+  margin-top: 5px;
+}
+.callback .noticeRead {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+.callback .noticeRead input {
+  accent-color: #07675f;
+  width: 21px;
+  height: 21px;
+  margin: 2px;
+  flex-shrink: 0;
+}
+.callback .noticeRead a {
+  color: #075953;
+  text-decoration: underline;
+}
+.callback button {
+  display: block;
+  width: 100%;
+  padding: 12px;
+  background: #075953;
+  color: white;
+  border-radius: 26px;
+  font-weight: 700;
+  min-height: 46px;
+}
+.callback button:disabled {
+  opacity: 0.7;
+}
+.callback.callback p {
+  font-size: 0.96rem;
+  line-height: 1.55;
+  color: #234357;
+  margin: 0;
+  max-width: none;
+}
+.callback p[role="status"]:not(:empty) {
+  padding: 12px;
+  background: #d8f6ee;
+  border-radius: 12px;
+}

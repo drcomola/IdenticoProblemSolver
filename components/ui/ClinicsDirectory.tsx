@@ -1,6 +1,5 @@
 import {
   clinics,
-  clinicEmbedUrl,
   clinicFullAddress,
   clinicMapsUrl,
   clinicPoints,
@@ -15,14 +14,6 @@ import { ClinicEmail } from "./ClinicEmail";
 
 type Labels = Dictionary["clinics"];
 
-/**
- * Directory of collaborating clinics. Each card carries the address, a tel link,
- * a WhatsApp button (only for mobile-capable numbers), a Google Maps directions
- * link and an on-demand inline map embed (keyless, no API key, lazy-loaded).
- *
- * An optional combined all-pins map is shown at the top when
- * NEXT_PUBLIC_CLINICS_MAP_URL (a Google "My Maps" embed URL) is configured.
- */
 export function ClinicsDirectory({
   labels,
   bookingBasePath,
@@ -32,31 +23,10 @@ export function ClinicsDirectory({
    *  CTA appends ?sede=<bookingSlug>. */
   bookingBasePath: string;
 }) {
-  const overviewUrl = process.env.NEXT_PUBLIC_CLINICS_MAP_URL;
-
   return (
     <div>
-      {/* Combined overview map: a Google "My Maps" embed if configured, otherwise
-          a keyless Leaflet/OpenStreetMap map with every pin. */}
-      <div className="mb-10">
-        <h3 className="mb-4 text-sm font-semibold uppercase tracking-[0.18em] text-teal">
-          {labels.mapOverviewTitle}
-        </h3>
-        {overviewUrl ? (
-          <div className="overflow-hidden rounded-2xl border border-titanium/60">
-            <iframe
-              title={labels.mapOverviewTitle}
-              src={overviewUrl}
-              loading="lazy"
-              referrerPolicy="no-referrer-when-downgrade"
-              className="h-[460px] w-full"
-            />
-          </div>
-        ) : (
-          <ClinicsMap points={clinicPoints()} linkLabel={labels.directions} />
-        )}
-      </div>
-
+      <h3 className="mb-4 text-sm font-semibold text-teal">{labels.mapOverviewTitle}</h3>
+      <ClinicsMap points={clinicPoints()} linkLabel={labels.directions} spanish={bookingBasePath.startsWith("/es/")}/>
       <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
         {clinics.map((clinic) => (
           <li
@@ -141,21 +111,6 @@ export function ClinicsDirectory({
             <div className="mt-3">
               <ClinicEmail email={clinic.email} labels={labels} />
             </div>
-
-            <details className="group mt-4">
-              <summary className="cursor-pointer list-none text-xs font-medium text-teal hover:text-teal-deep">
-                {labels.showMap}
-              </summary>
-              <div className="mt-3 overflow-hidden rounded-xl border border-titanium/60">
-                <iframe
-                  title={`${clinic.name} — ${clinicFullAddress(clinic)}`}
-                  src={clinicEmbedUrl(clinic)}
-                  loading="lazy"
-                  referrerPolicy="no-referrer-when-downgrade"
-                  className="h-56 w-full"
-                />
-              </div>
-            </details>
 
             {/* Booking CTA → preselects this clinic on the booking page. */}
             <Link

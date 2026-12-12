@@ -1,14 +1,7 @@
 import type { Metadata } from "next";
 import { SITE_NAME, SITE_TAGLINE, SITE_URL } from "@/lib/seo";
-import "./globals.css";
+import "./accessibility.css";
 
-/**
- * Root layout — intentionally a passthrough.
- *
- * The actual <html lang> / <body> document chrome is owned per-locale by
- * app/[locale]/layout.tsx, so the lang attribute always matches the content.
- * The bare "/" redirects to "/it" (see app/page.tsx).
- */
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {

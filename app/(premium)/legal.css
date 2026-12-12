@@ -1,0 +1,207 @@
+.legalLinks {
+  background: #06182c;
+  color: #c5dbe6;
+  text-align: center;
+  padding: 26px 4%;
+  font-size: 14px;
+}
+.legalLinks p {
+  font-size: 14px;
+  color: inherit;
+  margin: 0 0 8px;
+}
+.legalLinks a,
+.legalNav a,
+.placeDetail small a,
+.consult p a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.legalLinks a:hover,
+.legalNav a:hover {
+  color: var(--aqua);
+}
+.legalLinks nav,
+.legalNav {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 8px 19px;
+}
+.legalNav {
+  margin: 22px 0 0;
+  font-size: 14px;
+  color: #c6e8ed;
+}
+.homeLegal {
+  position: fixed;
+  inset: auto 0 0;
+  z-index: 5;
+  font-size: 12px;
+  padding: 0 0 4px;
+  line-height: 20px;
+  background: none;
+  pointer-events: none;
+}
+.homeLegal a {
+  pointer-events: auto;
+}
+.homeLegal nav {
+  gap: 16px;
+}
+.homeLegal nav a {
+  padding: 1px 0 3px;
+}
+.spot {
+  position: relative;
+}
+.spotNote {
+  position: absolute;
+  top: calc(100% + 4px);
+  left: 0;
+  right: 0;
+  text-align: center;
+  font-size: 11px;
+  color: #bbd4df;
+  line-height: 14px;
+}
+.legalPage {
+  background: #f5fafb;
+  min-height: 100svh;
+}
+.legalBanner {
+  padding: calc(var(--nav) + 32px) 6% 52px;
+  background:
+    radial-gradient(ellipse at 86% 32%, #0a5159, transparent 58%), #081c30;
+}
+.legalPage article,
+.legalBanner > div {
+  max-width: 840px;
+  margin: auto;
+}
+.legalBanner a {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  color: var(--aqua);
+  font-size: 15px;
+  margin-bottom: 32px;
+}
+.legalBanner h1 {
+  font-size: clamp(38px, 5.6vw, 75px);
+}
+.legalPage article {
+  padding: 45px 0 85px;
+  width: 88%;
+  overflow-wrap: anywhere;
+}
+.legalPage article h2 {
+  font-size: clamp(26px, 3vw, 36px);
+  margin: 38px 0 16px;
+}
+.legalPage article p {
+  margin-block: 14px;
+  font-size: 17px;
+}
+.legalPage article a,
+.mapGate a,
+.placeView .mapOff {
+  color: #075b54;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.mapGate {
+  background: linear-gradient(130deg, #0d3042, #115963);
+  border-radius: 18px;
+  padding: clamp(22px, 3vw, 46px);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  color: white;
+  gap: 15px;
+  flex: auto;
+  min-height: 270px;
+}
+.mapGate > svg,
+.mapGate a {
+  color: var(--aqua);
+}
+.mapGate p {
+  font-size: 15px;
+  line-height: 1.55;
+  max-width: 48ch;
+  color: #eefafa;
+}
+.mapGate > div {
+  display: flex;
+  align-items: center;
+  gap: 12px 20px;
+  flex-wrap: wrap;
+}
+.mapGate .button,
+.mapGate a,
+.mapOff {
+  font-size: 14px;
+}
+.mapGate .button {
+  min-height: 44px;
+}
+.mapOff {
+  align-self: flex-end;
+  margin-top: 8px;
+  padding: 6px;
+}
+@media (min-width: 861px) {
+  .experience .rail {
+    bottom: max(28px, 3.6svh);
+  }
+}
+@media (max-width: 860px) {
+  .homeLegal {
+    font-size: 11px;
+    line-height: 15px;
+    padding: 0;
+    background: #06182c;
+  }
+  .homeLegal nav {
+    gap: 12px;
+  }
+  .experience .rail {
+    padding-bottom: 11px;
+  }
+  .spotNote {
+    font-size: 10px;
+    top: calc(100% + 2px);
+  }
+  .legalPage article p {
+    font-size: 16px;
+  }
+}
+@media (max-width: 375px) {
+  .homeLegal nav {
+    gap: 8px;
+  }
+  .homeLegal {
+    font-size: 10px;
+  }
+  .legalLinks nav {
+    row-gap: 0;
+  }
+}
+@media (max-width: 860px) and (max-height: 740px) {
+  .entrance .lead {
+    margin-block: 9px;
+  }
+  .spot {
+    margin-top: 9px;
+  }
+  .spotNote {
+    top: 100%;
+  }
+}
+@media (max-width: 860px) {
+  .entrance .spot {
+    margin-bottom: 16px;
+  }
+}
