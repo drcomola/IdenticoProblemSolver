@@ -106,10 +106,3 @@
 }
 
 .fontBody{--font-sans:"Inter Variable"} .fontTitle{--font-display:"Playfair Display Variable"}
-
-@media(max-width:639px){
- .entry .group{display:grid;grid-template-columns:42px minmax(0,1fr);column-gap:13px;min-height:0;padding:14px;text-align:left;align-items:center}
- .entry .group>span:first-child{grid-row:1/3}
- .entry .group>span:nth-child(2){font-size:16px;margin:0}
- .entry .group>span:last-child{display:none}
-}

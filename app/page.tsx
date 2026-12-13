@@ -6,6 +6,9 @@ import type { Dictionary } from "@/content/types";
 import { GatewayChooser } from "@/components/gateway/GatewayChooser";
 
 import "./globals.css";
+import "@fontsource-variable/manrope";
+import "@fontsource/instrument-serif/latin-400-italic.css";
+import "./gateway.css";
 import { personJsonLd, SITE_URL, buildPageMetadata } from "@/lib/seo";
 import { JsonLd } from "@/components/ui/JsonLd";
 
