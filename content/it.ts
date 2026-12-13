@@ -66,7 +66,7 @@ export const it: LocaleContent = {
 
   colleagues: {
     seo: {
-      title: "Formazione Invisalign e ortodonzia digitale | Giorgio Comola",
+      title: "Corsi e mentorship per odontoiatri | Dr. Giorgio Comola",
       description:
         "Corsi, mentorship e supporto alla pianificazione ClinCheck per dentisti e ortodontisti che lavorano con allineatori trasparenti.",
     },

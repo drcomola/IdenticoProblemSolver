@@ -1,6 +1,6 @@
 # Dr. Giorgio Comola · Sito iDenTiCo
 
-La home italiana in Three.js si trova in [app/(premium)](app/%28premium%29). Il menu completo apre le sezioni per pazienti e colleghi e permette di passare a inglese e spagnolo. Le pagine dei singoli casi, i percorsi per pubblico e le traduzioni restano in `app/[locale]`. I collegamenti a `/it` portano alla home.
+La pagina di ingresso offre tre percorsi. La home italiana in Three.js su `/ortodonzia` si trova in [app/(premium)](app/%28premium%29). Il menu completo apre le sezioni per pazienti e colleghi e permette di passare a inglese e spagnolo. Le pagine dei singoli casi, i percorsi per pubblico e le traduzioni restano in `app/[locale]`. I collegamenti a `/it` portano alla home.
 
 ## Sviluppo e verifica
 
@@ -20,7 +20,7 @@ Usare Node 22.12 o successivo e installare dal lockfile con `npm ci`. Per lo svi
 
 ## Pubblicazione su Netlify
 
-Il dominio canonico predefinito è `https://www.identicomed.com`. È configurabile con `NEXT_PUBLIC_SITE_URL`. La build è definita da `netlify.toml`.
+Il dominio canonico predefinito è `https://identicomed.com`. È configurabile con `NEXT_PUBLIC_SITE_URL`. La build è definita da `netlify.toml`.
 
 Il [modulo](components/booking/AppointmentForm.tsx) invia il nome del referente, un recapito, la presa visione e, per la prenotazione, il codice dello studio a [appointment-request](netlify/functions/appointment-request.ts). L’indirizzo è risolto sul server. Per sedi senza email e richieste dei colleghi la funzione usa la casella centrale. Il gestore non accetta un destinatario fornito dal client o campi clinici. La conferma significa che la richiesta è stata accettata dal servizio di invio.
 

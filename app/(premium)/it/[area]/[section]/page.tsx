@@ -1,3 +1,5 @@
+import { JsonLd } from "@/components/ui/JsonLd";
+import { SITE_URL } from "@/lib/seo";
 import { VideoText } from "@/components/VideoText";
 import { buildPageMetadata } from "@/lib/seo";
 import Link from "next/link";
@@ -289,6 +291,26 @@ export default async function Page({ params }: Route) {
   return (
     <>
       <Header inner />
+      {locator && (
+        <JsonLd
+          data={{
+            "@context": "https://schema.org",
+            "@type": "ItemList",
+            name: "Studi dove riceve il Dr. Giorgio Comola",
+            itemListElement: locations.map((l, i) => ({
+              "@type": "ListItem",
+              position: i + 1,
+              item: {
+                "@type": "Place",
+                name: l.name,
+                address: l.address + ", " + l.city,
+                telephone: l.phone,
+                url: SITE_URL + "/it/pazienti/studi?sede=" + l.slug,
+              },
+            })),
+          }}
+        />
+      )}
       <main
         id="contenuto"
         tabIndex={-1}
@@ -297,7 +319,11 @@ export default async function Page({ params }: Route) {
         <div className="innerHero night">
           <div className="innerWidth">
             <div>
-              <Link prefetch={false} className="return" href="/#inizio">
+              <Link
+                prefetch={false}
+                className="return"
+                href="/ortodonzia#inizio"
+              >
                 <ArrowLeft size={16} />
                 Home 3D
               </Link>

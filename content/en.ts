@@ -66,7 +66,7 @@ export const en: LocaleContent = {
 
   colleagues: {
     seo: {
-      title: "Invisalign education & digital orthodontics | Giorgio Comola",
+      title: "Courses and mentoring for dentists | Dr. Giorgio Comola",
       description:
         "Courses, mentorship and ClinCheck planning support for dentists and orthodontists working with clear aligners.",
     },

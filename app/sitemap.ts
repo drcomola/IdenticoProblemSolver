@@ -29,12 +29,16 @@ function alternatesLanguages(map: AlternateMap): Record<string, string> {
  * they are built (see lib/routes.ts → phase1Sections).
  */
 export default function sitemap(): MetadataRoute.Sitemap {
-  const entries: MetadataRoute.Sitemap = ["/it/legal/professionista", "/it/legal/accessibilita"].map(path=>({url:abs(path)}));
+  const entries: MetadataRoute.Sitemap = [
+    "/ortodonzia",
+    "/it/legal/professionista",
+    "/it/legal/accessibilita",
+  ].map((path) => ({ url: abs(path) }));
   const lastModified = new Date();
 
   for (const locale of locales) {
     entries.push({
-      url: abs(locale==="it"?"/":localeHomePath(locale)),
+      url: abs(locale === "it" ? "/" : localeHomePath(locale)),
       lastModified,
       changeFrequency: "monthly",
       priority: 1,
@@ -59,7 +63,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
           changeFrequency: "monthly",
           priority: 0.8,
           alternates: {
-            languages: alternatesLanguages(sectionAlternates(audience, section)),
+            languages: alternatesLanguages(
+              sectionAlternates(audience, section),
+            ),
           },
         });
       }
@@ -69,7 +75,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
     // (cases are "both", but we list one URL per case to avoid duplication).
     for (const c of casesForAudience("patients")) {
       entries.push({
-        url: abs(`${sectionPath(locale, "patients", "clinical-cases")}/${c.slug}`),
+        url: abs(
+          `${sectionPath(locale, "patients", "clinical-cases")}/${c.slug}`,
+        ),
         lastModified,
         changeFrequency: "yearly",
         priority: 0.6,

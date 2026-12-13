@@ -18,7 +18,13 @@ export function generateStaticParams() {
 }
 export async function generateMetadata({ params }: Props) {
   const { doc } = await params;
-  return { title: titles[doc as keyof typeof titles] + " | " + p.name };
+  return {
+    title: titles[doc as keyof typeof titles],
+    description:
+      titles[doc as keyof typeof titles] +
+      " del sito del Dr. Giorgio Comola, odontoiatra iscritto all’Albo di Genova n. 1750.",
+    alternates: { canonical: "/it/legal/" + doc },
+  };
 }
 const email = <a href={"mailto:" + p.email}>{p.email}</a>;
 const osm = (
@@ -39,7 +45,7 @@ export default async function DocumentPage({ params }: Props) {
       <main id="contenuto" tabIndex={-1} className="legalPage">
         <div className="legalBanner night">
           <div>
-            <Link prefetch={false} href="/#inizio">
+            <Link prefetch={false} href="/ortodonzia#inizio">
               <ArrowLeft size={17} /> Home 3D
             </Link>
             <p className="kicker">Aggiornamento del 12 dicembre 2026</p>

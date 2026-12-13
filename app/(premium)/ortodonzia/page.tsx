@@ -11,7 +11,8 @@ import { Header, Hero } from "@/components/Hero";
 import { Waves } from "@/components/Brand";
 
 export const metadata = {
-  alternates: { canonical: "/", languages: { it: "/", en: "/en", es: "/es" } },
+  title: {absolute:"Ortodonzia digitale e allineatori trasparenti | Dr. Giorgio Comola"},
+  alternates:{canonical:"/ortodonzia"},
 };
 const highlights = [
   "aperto-adulto",

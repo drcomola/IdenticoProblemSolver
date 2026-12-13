@@ -14,8 +14,13 @@ import { type Locale, defaultLocale, localeHtmlLang } from "./i18n";
 
 /** Public site origin. Override per-environment via NEXT_PUBLIC_SITE_URL. */
 export const SITE_URL = (
-  process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.identicomed.com"
-).replace(/\/$/, "");
+  process.env.NEXT_PUBLIC_SITE_URL ?? "https://identicomed.com"
+)
+  .replace(
+    /^https:\/\/www\.identicomed\.com(?=\/|$)/,
+    "https://identicomed.com",
+  )
+  .replace(/\/$/, "");
 
 export const SITE_NAME = "Dr. Giorgio Comola";
 export const SITE_TAGLINE = "Digital Orthodontics & Clinical Education";
@@ -60,7 +65,7 @@ export function buildPageMetadata({
   const canonical = abs(path);
 
   return {
-    title,
+    title: title.includes("Giorgio Comola") ? { absolute: title } : title,
     description,
     alternates: {
       canonical,
@@ -94,10 +99,7 @@ export function buildPageMetadata({
  * add every verified professional/social profile here as it becomes available
  * (LinkedIn, Doctolist/iDoctors, Align/Invisalign provider page, etc.).
  */
-const SAME_AS: string[] = [
-  "https://www.instagram.com/dr.gio92/",
-  "https://ohi-s.com/webinars-courses/178602/",
-];
+const SAME_AS: string[] = ["https://www.instagram.com/dr.gio92/"];
 
 /** Person schema for Dr. Giorgio Comola — emitted site-wide in the locale layout. */
 export function personJsonLd() {
@@ -107,7 +109,8 @@ export function personJsonLd() {
     name: "Giorgio Comola",
     alternateName: "Dr. Giorgio Comola",
     honorificPrefix: "Dr.",
-    jobTitle: "Orthodontist",
+    "@id": SITE_URL + "/#giorgio-comola",
+    jobTitle: "Odontoiatra",
     description:
       "Digital orthodontics, clear aligners and advanced clinical planning. International clinical education and mentorship for dentists and orthodontists.",
     url: SITE_URL,

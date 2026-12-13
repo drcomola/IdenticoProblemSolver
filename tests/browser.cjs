@@ -30,7 +30,8 @@ async function run() {
         req.url() === base + "/.netlify/functions/appointment-request" &&
         req.method() === "POST"
       ) {
-        if ((await req.allHeaders()).origin !== base) problems.push("Invalid submission origin");
+        if ((await req.allHeaders()).origin !== base)
+          problems.push("Invalid submission origin");
         requests.push(req.postDataJSON());
         return r.fulfill({ json: { ok: true } });
       }
@@ -73,6 +74,19 @@ async function run() {
       );
     }
     await go("/");
+    await axe("ingresso");
+    assert(
+      await p
+        .locator("main.entry")
+        .evaluate((el) => getComputedStyle(el).display === "flex"),
+    );
+    assert.deepEqual(
+      await p
+        .locator("main a.group")
+        .evaluateAll((links) => links.map((a) => a.getAttribute("href"))),
+      ["/ortodonzia", "/it/colleghi", "/it/pazienti/supporto-allineatori"],
+    );
+    await go("/ortodonzia");
     await p.keyboard.press("Tab");
     assert.equal(
       await p.evaluate(() => document.activeElement.className),
@@ -187,7 +201,7 @@ async function run() {
             "/it/pazienti/prenota?sede=identico-pagani",
             "/it/legal/privacy",
           ]
-        : ["/", ...pages]) {
+        : ["/", "/ortodonzia", ...pages]) {
         await go(path);
         if (width === 390) await axe(path);
       }

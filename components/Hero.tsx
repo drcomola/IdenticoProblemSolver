@@ -75,7 +75,7 @@ export function Header({ inner = false }: { inner?: boolean }) {
         </button>
         <nav className="quickNav" aria-label="In evidenza">
           {nav.map(([title, id]) => (
-            <a href={"/#" + id} key={id}>
+            <a href={"/ortodonzia#" + id} key={id}>
               {title}
             </a>
           ))}

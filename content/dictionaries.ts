@@ -12,7 +12,7 @@ export const dictionaries: Record<Locale, Dictionary> = {
     gateway: {
       welcome: "Benvenuto",
       intro:
-        "Ortodonzia digitale avanzata per pazienti. Formazione clinica per professionisti.",
+        "Ortodonzia digitale e allineatori trasparenti. Informazioni per i pazienti e formazione clinica per i medici.",
       chooseLanguage: "Seleziona la lingua",
       choosePath: "Scegli il tuo percorso",
       patient: {
@@ -21,7 +21,7 @@ export const dictionaries: Record<Locale, Dictionary> = {
           "Capire il trattamento, vedere i casi e prenotare una visita.",
       },
       colleague: {
-        label: "Sono un collega",
+        label: "Sono un medico",
         description: "Formazione, mentorship, ClinCheck e corsi sugli allineatori.",
       },
       alignerSupport: {

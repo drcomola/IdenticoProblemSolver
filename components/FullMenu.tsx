@@ -50,7 +50,7 @@ export function FullMenu({ close }: { close: () => void }) {
   return (
     <div className="menuContent">
       <div className="menuTop">
-        <Link prefetch={false} href="/#inizio">
+        <Link prefetch={false} href="/ortodonzia#inizio">
           <House /> Home 3D
         </Link>
         <button
@@ -97,6 +97,9 @@ export function FullMenu({ close }: { close: () => void }) {
         ))}
       </div>
       <div className="legalNav">
+        <Link href="/" prefetch={false}>
+          Cambia percorso
+        </Link>
         {(["en", "es"] as const).map((lang) => (
           <a href={"/" + lang} lang={lang} key={lang}>
             {lang === "en" ? "English" : "Español"}

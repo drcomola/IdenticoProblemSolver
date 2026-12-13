@@ -3,7 +3,7 @@ export function Brand() {
   return (
     <Link prefetch={false}
       className="brand"
-      href="/#inizio"
+      href="/ortodonzia#inizio"
     >
       <img
         className="brandMark"
